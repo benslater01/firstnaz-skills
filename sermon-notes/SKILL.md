@@ -11,6 +11,14 @@ All paths below are relative to this `sermon-notes/` folder (repo: benslater01/f
 
 Each week only `content.json` changes. `widget.js` holds the layout and should not need edits.
 
+## Blanks: Ben pastes the notes back (every week)
+The Outlook connector reads Word attachments as plain text, so Joe's underlines never come through. Ben fixes this himself: he replies to the preview email and pastes the notes from Joe's Word doc into his reply. Outlook keeps the underlines in the email body.
+- Read Ben's reply as HTML. Underlined text is `<u>...</u>` or a `style` containing `text-decoration: underline` (also check `text-decoration-line`). Each underlined word or phrase becomes a `{blank}` with that text as its `answer`, in the matching spot in `preview/content.json`. Match by the surrounding sentence, not just the word.
+- Ignore underlined links (`<a>`), signatures, and the quoted preview below his paste.
+- If Ben's paste has no underlines at all, don't guess; ask him once.
+- Ben's paste only marks blanks. Keep the structure and wording from the original notes unless he clearly changed them.
+- If the only source is a .docx and Ben hasn't pasted yet, build the preview with **no blanks** and say so in the preview email.
+
 ## Weekly flow
 
 **Friday (prepare preview)**
@@ -18,10 +26,10 @@ Each week only `content.json` changes. `widget.js` holds the layout and should n
 2. Write the new week into `preview/content.json` using the rules below. Do not touch `content.json`.
 3. Check `preview/index.html` renders in a browser with no console errors.
 4. Commit and push to `main`.
-5. Email Bslater@firstnaz.net a preview: the preview link, the sermon title, and every blank with its answer, so typos are easy to spot. Say it goes live Sunday 12:01 AM and that replying with corrections (or "hold") will be picked up.
+5. Email Bslater@firstnaz.net a preview: the preview link, the sermon title, and every blank with its answer, so typos are easy to spot. If the blanks are still missing (Word doc only), put this near the top: "Reply and paste the notes from Joe's Word doc (with the underlines) so I can add the blanks." Say it goes live Sunday 12:01 AM and that replying with corrections (or "hold") will be picked up.
 
 **Sunday 12:01 AM (go live)**
-1. Check Ben's inbox. If he replied "hold", or a "which version?" question is unanswered, publish nothing and tell him. Apply any corrections he sent. If Ben himself emailed notes late Saturday (after the last preview), build from them and publish without a preview: he approved this exception. Late notes from Joe or Austin alone don't qualify; ask Ben instead.
+1. Check Ben's inbox. If Ben pasted the notes with underlines since the last preview, apply the blanks (see **Blanks** above) before publishing, and list them in the confirmation. If he replied "hold", or a "which version?" question is unanswered, publish nothing and tell him. Apply any corrections he sent. If Ben himself emailed notes late Saturday (after the last preview), build from them and publish without a preview: he approved this exception. Late notes from Joe or Austin alone don't qualify; ask Ben instead.
 2. Copy the current `content.json` to `archive/<previous sermon date>.json`.
 3. Copy `preview/content.json` to `content.json`. Commit and push.
 4. Email Ben a short confirmation.
@@ -32,6 +40,7 @@ Austin always sends notes Saturday morning. Most weeks they duplicate Joe's Frid
 - Different sermon, or no preview yet: build the preview from them and email Ben.
 - Same sermon but real differences, or unclear which is for tomorrow: leave the preview alone and ask Ben which version ("Sermon notes: which version?"). One reminder on the evening run if unanswered.
 - No notes at all: remind Ben (midday, then a final evening reminder).
+- Ben pasted the notes with underlines: apply the blanks (see **Blanks** above), push, and email Ben the updated preview with every blank listed. If the preview still has no blanks and Ben hasn't pasted, the evening run sends one short reminder asking him to paste the notes.
 
 **Never guess.** When anything is unclear, ask Ben a short, specific question by email.
 
