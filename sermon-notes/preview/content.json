@@ -10,11 +10,20 @@
     "reference": "Luke 1:26-38",
     "points": [
       {
-        "label": "Theme: Do you believe?",
+        "label": "Theme",
         "ref": "",
         "subpoints": [
           {
-            "template": "The deeper question is: What will I do because I believe?"
+            "template": "Do you {blank}?",
+            "answers": [
+              "believe"
+            ]
+          },
+          {
+            "template": "The deeper question is: {blank}?",
+            "answers": [
+              "What will I do because I believe"
+            ]
           }
         ]
       },
@@ -23,16 +32,29 @@
         "ref": "",
         "subpoints": [
           {
-            "template": "Faith is often most revealed when life is most interrupted."
+            "template": "Faith is often most {blank} when life is most {blank}.",
+            "answers": [
+              "revealed",
+              "interrupted"
+            ]
           },
           {
-            "template": "You don’t have to understand the reasons to still trust God."
+            "template": "You don’t have to {blank} to still trust God.",
+            "answers": [
+              "understand the reasons"
+            ]
           },
           {
-            "template": "God’s power isn’t limited by what seems possible to us."
+            "template": "God’s power isn’t limited by what {blank}.",
+            "answers": [
+              "seems possible to us"
+            ]
           },
           {
-            "template": "Extraordinary faith starts with a simple “yes” to God."
+            "template": "Extraordinary faith starts with a simple {blank}.",
+            "answers": [
+              "“yes” to God"
+            ]
           }
         ]
       }
