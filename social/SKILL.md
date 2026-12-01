@@ -34,7 +34,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 - **Voice**: `../announcements/STYLE.md`. Captions follow it.
 
 ## Files here
-- `publish.py`: schedules approved Facebook posts and publishes approved Instagram posts (dry run unless `--yes`).
+- `publish.py`: schedules approved Facebook photo posts and publishes approved Instagram photo posts (dry run unless `--yes`). Video posts go through `../video-edit/post.py` on Ben's Mac.
 - `photos.py`: `sheet` makes a numbered contact sheet of many photos so you can see a whole Sunday at once; `crop` makes post-ready crops (feed 4:5, square, story 9:16, wide) with metadata stripped.
 - `weeks/<sunday>.json`: one file per Sunday: the prep (shot list, Reels) and the posts made from it.
 - `log.md`: what works and what doesn't. Read it every run; add a line when you learn something real.
@@ -79,7 +79,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
    - Write each approved caption to a file and dry-run first (no `--yes`) to check the caption and photos.
    - **Facebook**: `python3 publish.py fb --caption-file <file> --when <ISO time with -05:00/-04:00> <crops>` with `--yes`. It lands in Meta Business Suite's planner, where Ben can still edit or delete it. Record the returned post id.
    - **Instagram**: Meta has no Instagram scheduling, so use send_later to bring this session back at the approved time, then run `python3 publish.py ig --caption-file <file> <crops> --yes`. If the crops are gone from the scratchpad by then, read them back from the Drafts folder first. Record the permalink.
-   - **Reels and video**: Ben posts these himself for now (one upload in Meta Business Suite covers the Facebook and Instagram Reel; the YouTube app for the Short). The rendered file is `out/short-<slug>.mp4` on his drive.
+   - **Reels and Shorts** post from Ben's Mac (the video file is there): with his "FirstNaz Video" folder attached, follow "Posting approved shorts" in `../video-edit/SKILL.md`. Every approved Reel goes out as a Facebook Reel, an Instagram Reel and a YouTube Short. If the Mac isn't online at post time, tell Ben and stop.
    - Set `status` "approved", `approvedAt`, and save each post's `published` record (`{"facebook": "<post id or scheduled time>", "instagram": "<permalink>"}`) in the week file. Commit and push.
    - If Ben changes his mind: `python3 publish.py scheduled` lists waiting Facebook posts and `python3 publish.py cancel <id> --yes` removes one. A published Instagram post can only be removed in the app; tell Ben.
    - If a publish fails, stop, tell Ben exactly what failed, and never retry more than once.

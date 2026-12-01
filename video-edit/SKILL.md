@@ -100,7 +100,17 @@ Turns Sunday's sermon into vertical Reels/Shorts. One angle (the livestream came
 6. Write each as `plan["shorts"]["<slug>"]` (same shape as `short`: `captions: true`, `outro: false`, segments; music usually off for sermon clips). `./edit check`, then `./edit render sermon-<date> --short <slug> --preview` for each and show Ben. Final: `--short <slug>` writes `out/short-<slug>.mp4`.
 7. Fix misheard names and church words in `work/transcript.json` before the final render (captions come from it).
 
-## plan.json
+## Posting approved shorts
+
+Only after Ben approves the final video and its captions. `post.py` (run as `./edit post ...`) dry-runs unless `--yes`.
+- `./edit post check`: confirms the Meta and YouTube logins (posts nothing). Run it first if anything fails.
+- **Reel** (Facebook + Instagram): `./edit post reel <project> <slug> --caption-file <f> [--when <ISO>] --yes`. Facebook can be scheduled; Instagram can't, so with `--when` it does Facebook only. Come back at the time (send_later) and run `--ig-only --yes`.
+- **YouTube Short**: `./edit post short <project> <slug> --title "..." --description-file <f> [--when <ISO>] --yes`. Every Reel also goes up as a Short.
+- If YouTube keeps an upload private, the Google project hasn't passed YouTube's API audit yet: tell Ben to switch it to Public in the YouTube Studio app.
+- Keys live in the macOS Keychain (`firstnaz-meta-token`, `firstnaz-youtube`), never in files, the repo or chat. Setup steps are at the top of `post.py`.
+- Never retry a failed post more than once. Tell Ben exactly what failed.
+
+
 
 All times are master-clock seconds, the same clock as the transcript.
 
@@ -175,7 +185,7 @@ curl -fsSL https://raw.githubusercontent.com/benslater01/firstnaz-skills/main/vi
 
 It finds the external drive itself (asks which one if several are plugged in). To force a location, add `-s "/Volumes/DRIVE NAME"` after `bash`.
 
-Installs ffmpeg and Python via Homebrew, makes a private Python env with numpy and mlx-whisper in `~/.firstnaz-video`, downloads the Whisper model (~1.5 GB, one time), clones this repo there, and makes `FirstNaz Video/` (projects, music, the `edit` wrapper) on the drive. Also seeds the music library. Re-run it to update the tools. Then add the drive's `FirstNaz Video` folder as a Remote Control folder in the Claude desktop app to run edits from a cloud session or phone.
+Installs ffmpeg and Python via Homebrew, makes a private Python env with numpy, mlx-whisper and yt-dlp in `~/.firstnaz-video`, downloads the Whisper model (~1.5 GB, one time), clones this repo there, and makes `FirstNaz Video/` (projects, music, the `edit` wrapper) on the drive. Also seeds the music library. Re-run it to update the tools. Then add the drive's `FirstNaz Video` folder as a Remote Control folder in the Claude desktop app to run edits from a cloud session or phone.
 
 ## Defaults when the brief is silent
 
