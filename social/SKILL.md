@@ -1,6 +1,6 @@
 ---
 name: social
-description: FirstNaz social media agent. Thursday sends Ben a Sunday photo shot list and 2 Reels to film. Monday turns Sunday's real photos (from OneDrive) into 2 to 3 drafted posts with crops, captions and graphic ideas, and learns from last week's numbers. All review happens in the Claude session, never email. Real photos and video only, never AI-generated.
+description: FirstNaz social media agent. Thursday sends Ben a Sunday photo shot list and 1 Reel to film (with a link to a trending church Reel for reference). Monday turns Sunday's real photos (from OneDrive) into 2 to 3 drafted posts with crops, captions and graphic ideas, and learns from last week's numbers. All review happens in the Claude session, never email. Real photos and video only, never AI-generated.
 ---
 
 # Social Media
@@ -42,7 +42,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 ```json
 {
   "sunday": "YYYY-MM-DD",
-  "prep": {"sentAt": null, "shotList": [""], "reels": [{"title": "", "why": "", "shots": [""], "onScreen": "", "length": "", "who": ""}]},
+  "prep": {"sentAt": null, "shotList": [""], "reel": {"title": "", "why": "", "reference": {"url": "", "account": "", "views": "", "whatToBorrow": ""}, "shots": [""], "onScreen": "", "length": "", "who": ""}},
   "posts": [{
     "id": "A", "day": "Mon", "platforms": ["facebook", "instagram"], "type": "carousel | photo | reel | short | graphic | story",
     "media": ["firstnaz-7.jpg (feed crop, focus 0.5 0.35)"], "draftFiles": ["A-1.jpg"],
@@ -54,11 +54,12 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 }
 ```
 
-## Thursday: Sunday prep (shot list and 2 Reels to film)
+## Thursday: Sunday prep (shot list and 1 Reel to film)
 1. Find this Sunday in Planning Center Services: series, sermon title if set, anything special (baptisms, dedications, guest speaker, holiday). Check the calendar for events in the next 3 weeks that need promo footage. Read `log.md` for what's been working.
 2. **Shot list** (8 to 12 shots, phone-friendly, ordered by when they happen Sunday morning). Always include a few "first-time guest" shots: the front doors and greeters, coffee, kids check-in, someone being welcomed. Then people in worship (wide and close), the pastor mid-message with expression, people talking in the lobby, and anything special that Sunday. Mark 2 or 3 as must-gets. Ask for some vertical shots for Stories and Reel covers.
-3. **2 Reels to film** that will work for people who don't go to church. Each: a title, why it would travel, 3 to 6 shots, the on-screen hook text, target length (15 to 45 seconds), and who's in it. Good kinds: a quick "what to expect" walk-through, a volunteer saying why they serve, a short answer to a question an outsider would ask, a light or funny moment, an invite to an upcoming event, a baptism story (with permission). Keep it doable by one person with a phone.
-4. Save `prep` in the week file, commit "Social prep: <sunday>" and push. Reply with the shot list and Reels in a form Ben can forward to the photographer.
+3. **1 Reel to film** (never more than one a week) that will work for people who don't go to church: a title, why it would travel, 3 to 6 shots, the on-screen hook text, target length (15 to 45 seconds), and who's in it. Good kinds: a quick "what to expect" walk-through, a volunteer saying why they serve, a short answer to a question an outsider would ask, a light or funny moment, an invite to an upcoming event, a baptism story (with permission). Keep it doable by one person with a phone.
+   **Reference Reel (required):** link one real, recent Reel or Short from another church or ministry that does the same idea well, so Ben can see the style. Find it with WebSearch (e.g. `church reel "what to expect" instagram`, `church youtube shorts volunteer`), favoring posts from the last 3 months with strong views. Prefer YouTube Shorts, because you can open www.youtube.com and confirm the link works, the title and the view count. For an Instagram or TikTok link you can't open, say it's unverified. Never invent a link. Say in one line what to borrow (the hook, pacing, framing) and never suggest copying it outright. Add the reference account to `log.md` if it keeps producing good examples.
+4. Save `prep` in the week file, commit "Social prep: <sunday>" and push. Reply with the shot list and the Reel (with its reference link) in a form Ben can forward to the photographer.
 
 ## Monday: develop the posts
 1. If the week file is already `drafted` or `approved`, say so and stop. Read `log.md` and last week's file.
@@ -66,7 +67,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 3. **Photos.** Open yesterday's Sunday folder. If it's empty or the photos are too large to open, tell Ben in your reply and stop (he can reply in the session once they're up, and you continue from here). Otherwise read the photos, run `photos.py sheet` on the saved files, look at the sheet once, and pick the strongest: real faces and emotion, people together, worship, baptisms, kids, the welcome team. Skip blurry, mid-blink, empty rooms, backs of heads only. Open a full photo only to check a face or a crop.
 4. **Plan 2 to 3 posts** (1 to 2 if that's all the material supports), spread across the week. Choose from:
    - **Sunday recap** (Mon or Tue): carousel of 3 to 6 photos telling one true thing that happened and why it matters to someone who wasn't there.
-   - **Reel**: from the Reels Ben filmed (ask if he got them), or a sermon moment. Write the brief for `../video-edit` (which clips, order, on-screen hook, length) and the caption.
+   - **Reel**: from the Reel Ben filmed (ask if he got it), or a sermon moment. Write the brief for `../video-edit` (which clips, order, on-screen hook, length) and the caption.
    - **Invite** (Thu or Fri): this Sunday or an event from Planning Center, written so someone can forward it to a friend. Use a real photo, or a graphic idea for Sunday Social.
    - **Seasonal**: Christmas, Easter and big events get promoted 3 to 4 weeks out, with at least one forwardable invite.
 5. **Crop** chosen photos with `photos.py crop` (feed for posts, story for Stories and Reel covers), named `<post id>-<n>.jpg`. Upload them to `Master Media/Social/Drafts/<monday>` (sharepoint_upload_file, contentBase64, conflictBehavior "replace").
