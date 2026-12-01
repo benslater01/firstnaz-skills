@@ -381,7 +381,10 @@ def check(plan, section, work):
         dur = float(probe(angle_file(work, plan, ang))["format"]["duration"])
         if s["start"] + a.get("offset", 0) < 0 or s["end"] + a.get("offset", 0) > dur + 0.05:
             errs.append(f"segment {i} ({hms(s['start'])}-{hms(s['end'])}): angle {ang} has no footage there")
-        if i and s["start"] < segs[i - 1]["end"] - 1e-3: errs.append(f"segment {i}: overlaps the previous one")
+        # segments may jump back in time (a short can open on a later hook), but never reuse footage
+        for j in range(i):
+            if s["start"] < segs[j]["end"] - 1e-3 and segs[j]["start"] < s["end"] - 1e-3:
+                errs.append(f"segment {i}: overlaps segment {j}"); break
         if i and abs(s["start"] - segs[i - 1]["end"]) > 0.05 and ang == segs[i - 1].get("angle", plan["master"]) \
                 and not s.get("zoom") and not segs[i - 1].get("zoom"):
             errs.append(f"WARN segment {i}: jump cut on the same angle at {hms(s['start'])} (switch angle, punch in, or cover with b-roll)")
