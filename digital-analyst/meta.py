@@ -82,7 +82,8 @@ def page_report(days):
                 for row in one_metric(f"{pid}/insights", m, ptoken, period="day", since=since, until=until):
                     vals += row.get("values", [])
             if vals:
-                metrics[m] = total(vals)
+                # page_follows is a running follower count, so report the latest day, not a sum
+                metrics[m] = vals[-1].get("value") if m == "page_follows" else total(vals)
         since = int((datetime.now(timezone.utc) - timedelta(days=days)).timestamp())
         posts = get(f"{pid}/posts", ptoken, since=since, limit=100,
                     fields="id,message,created_time,permalink_url,shares,"
