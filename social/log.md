@@ -9,3 +9,4 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 
 ## Ideas Ben likes
 - 2026-12-01: Seamless swipe carousel (Battle Creek Church, Instagram, Christmas 2026: "It's tiiiiime for Christmas"). One stretched word runs across 5 slides and resolves on the last one. 446 likes and 246 shares: the share count is the point. Borrow the mechanic, not the words. Build as one 5400x1350 design and cut it with `photos.py split`.
+- 2026-12-01: Ben approved "Come hooooome for Christmas" for Christmas Eve. Plan in `campaigns/christmas-2026.md`. Monday runs: check its status and include it in the week of Dec 6.

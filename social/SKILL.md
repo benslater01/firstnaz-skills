@@ -37,6 +37,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 - `publish.py`: schedules approved Facebook photo posts and publishes approved Instagram photo posts (dry run unless `--yes`). Video posts go through `../video-edit/post.py` on Ben's Mac.
 - `photos.py`: `sheet` makes a numbered contact sheet of many photos so you can see a whole Sunday at once; `crop` makes post-ready crops (feed 4:5, square, story 9:16, wide) with metadata stripped.
 - `weeks/<sunday>.json`: one file per Sunday: the prep (shot list, Reels) and the posts made from it.
+- `campaigns/*.md`: seasonal campaigns Ben approved (design brief, caption, schedule, status). Check for an active one every run and fold its posts into the week.
 - `log.md`: what works and what doesn't. Read it every run; add a line when you learn something real.
 
 ## Week file (`weeks/<sunday>.json`)

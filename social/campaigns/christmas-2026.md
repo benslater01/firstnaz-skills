@@ -1,0 +1,27 @@
+# Christmas 2026: "Come hooooome for Christmas"
+
+Approved by Ben, Dec 1, 2026. Seamless 5-slide swipe carousel (idea from Battle Creek Church's "It's tiiiiime for Christmas"; we borrow the mechanic, not the words).
+
+## Design brief (Ben builds it in Canva or Sunday Social, no AI features)
+- One wide canvas: **5400 x 1350 px** (five 1080 x 1350 slides side by side). Export JPG or PNG.
+- Plain warm background, brand colors and fonts.
+- Slide 1: "Come h" + the first "o".
+- Slides 2 to 4: the "o"s stretch into one continuous line styled as a strand of Christmas lights, looping once around slide 3.
+- Slide 5: "ome for Christmas", then: Christmas Eve Candlelight / Thursday, Dec 24 / 4:00 & 6:00 PM / 807 Coshocton Ave, Mount Vernon. Small logo.
+- The line must cross each slide edge cleanly (that's what makes the swipe feel seamless). Keep words at least 80 px from the top and bottom edges and from slide seams.
+- Drop the export in OneDrive `Master Media/Social` and tell the agent. It cuts it with `python3 photos.py split <file> xmas 5`.
+
+## Caption (Facebook and Instagram)
+If it's been a while since you've been to church, Christmas Eve is a really good night to come back. Our candlelight services are Thursday, December 24 at 4 and 6 PM at 807 Coshocton Ave, and each one runs about an hour. Send this to someone you'd love to sit next to this year.
+
+(Times and length from Planning Center: "Christmas Eve Candlelight Service" 4:00 to 5:00 PM and 6:00 to 7:00 PM.)
+
+## Schedule
+- Wed, Dec 9, about 12:00 PM Eastern: carousel on Facebook (scheduled with publish.py) and Instagram (published at that time).
+- Dec 22 or 23: share to Stories, with a "see you Thursday" line.
+- Christmas Experience (Dec 13, 6 PM) and Night of Worship (Dec 20, 6 PM) get their own simpler posts.
+
+## Status
+- [ ] Design dropped in OneDrive
+- [ ] Split, shown to Ben, approved
+- [ ] Facebook scheduled / Instagram published
