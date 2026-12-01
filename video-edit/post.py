@@ -19,7 +19,8 @@ Keys live in the macOS Keychain, never in files or chat:
   firstnaz-youtube      saved by `youtube-login`
 Standard library only.
 """
-import base64, hashlib, http.server, json, os, secrets, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import base64, hashlib, json, os, secrets, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -143,7 +144,7 @@ def yt_login(client_file):
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     state, got = secrets.token_urlsafe(16), {}
 
-    class H(http.server.BaseHTTPRequestHandler):
+    class H(BaseHTTPRequestHandler):
         def do_GET(self):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             got.update({k: v[0] for k, v in q.items()})
@@ -153,7 +154,7 @@ def yt_login(client_file):
         def log_message(self, *a):
             pass
 
-    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    srv = HTTPServer(("127.0.0.1", 0), H)
     redirect = f"http://127.0.0.1:{srv.server_port}"
     url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": c["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": YT_SCOPES,
