@@ -9,8 +9,12 @@ Commands (run from anywhere; PROJECT is a project folder with raw/ and broll/):
   color PROJECT              match each angle's color to the master angle
   stills PROJECT [T ...]     contact sheet of all angles at master times T (for a quick look)
   check PROJECT              validate work/plan.json
-  render PROJECT [--short] [--preview]
-                             build out/final.mp4 (or out/short.mp4) from work/plan.json
+  render PROJECT [--short [NAME]] [--preview]
+                             build out/main.mp4 (or out/short.mp4, or out/short-NAME.mp4 from
+                             plan["shorts"][NAME]) from work/plan.json
+  youtube URL PROJECT [START END]
+                             pull a FirstNaz YouTube video (e.g. the sermon) into PROJECT/raw/ and
+                             start a one-angle plan; START/END (h:mm:ss) download only that part
   music [seed|fetch MOOD|scan|pick MOOD]   self-managing music library (see music.py)
 
 All times in plan.json are MASTER times: seconds on the master angle's clock,
@@ -388,17 +392,23 @@ def check(plan, section, work):
     return errs
 
 
+def sections(plan):
+    """Every renderable section: (label, section). Named shorts live in plan["shorts"]."""
+    out = [(k, plan[k]) for k in ("main", "short") if k in plan]
+    out += [(f"short-{n}", sec) for n, sec in plan.get("shorts", {}).items()]
+    return out
+
+
 def cmd_check(project):
     p, work, _ = project_dirs(project)
     plan = load(work / "plan.json")
     ok = True
-    for key in ("main", "short"):
-        if key in plan:
-            errs = check(plan, plan[key], work)
-            tl = Timeline(plan[key]["segments"])
-            print(f"{key}: {len(plan[key]['segments'])} segments, {hms(tl.end)} before intro/outro")
-            for e in errs:
-                print("  !", e); ok = ok and e.startswith("WARN")
+    for key, sec in sections(plan):
+        errs = check(plan, sec, work)
+        tl = Timeline(sec["segments"])
+        print(f"{key}: {len(sec['segments'])} segments, {hms(tl.end)} before intro/outro")
+        for e in errs:
+            print("  !", e); ok = ok and e.startswith("WARN")
     print("plan OK" if ok else "fix the issues above")
 
 
@@ -483,18 +493,22 @@ def card(path, W, H, fps, dur, enc, text=None):
          "-filter_complex", vf, "-map", "[v]", "-map", "2:a", *enc, "-c:a", "pcm_s16le", "-t", dur, path])
 
 
-def cmd_render(project, short=False, preview=False):
+def cmd_render(project, short=False, preview=False, name=None):
     p, work, out = project_dirs(project)
     plan = load(work / "plan.json")
     key = "short" if short else "main"
-    sec = plan[key]
+    if name:
+        if name not in plan.get("shorts", {}): sys.exit(f"no shorts.{name} in plan.json")
+        sec = plan["shorts"][name]
+    else:
+        sec = plan[key]
     errs = [e for e in check(plan, sec, work) if not e.startswith("WARN")]
     if errs: sys.exit("plan has problems:\n  " + "\n  ".join(errs))
     vertical = short
     W, H = (1080, 1920) if vertical else (1920, 1080)
     if preview: W, H = (360, 640) if vertical else (640, 360)
     fps = plan.get("fps", 30)
-    tag = f"{key}{'_preview' if preview else ''}"
+    tag = f"{'short-' + name if name else key}{'_preview' if preview else ''}"
     tmp = work / f"render_{tag}"
     if tmp.exists(): shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(exist_ok=True)
@@ -621,6 +635,41 @@ def cmd_render(project, short=False, preview=False):
     print(f"\n{final}  ({hms(total)})")
 
 
+# ---------- youtube (pull our own uploads, e.g. the sermon) ----------
+def secs(t):
+    parts = [float(x) for x in str(t).split(":")]
+    return sum(v * 60 ** i for i, v in enumerate(reversed(parts)))
+
+
+def cmd_youtube(url, project, start=None, end=None):
+    try:
+        import yt_dlp
+    except ImportError:
+        sys.exit("yt-dlp isn't installed. Re-run setup-mac.sh (or: ~/.firstnaz-video/venv/bin/pip install yt-dlp).")
+    p = ROOT / "projects" / project
+    if not p.exists(): cmd_new(project)
+    p, work, _ = project_dirs(p)
+    dest = p / "raw" / "youtube.mp4"
+    opts = {"format": "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/b",
+            "merge_output_format": "mp4", "outtmpl": str(dest), "overwrites": True, "quiet": False, "noprogress": False}
+    if start is not None:
+        from yt_dlp.utils import download_range_func
+        opts["download_ranges"] = download_range_func(None, [(secs(start), secs(end) if end else float("inf"))])
+        opts["force_keyframes_at_cuts"] = True
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(url, download=True)
+    v = next(s for s in probe(dest)["streams"] if s["codec_type"] == "video")
+    num, den = (v.get("avg_frame_rate") or "30/1").split("/")
+    fps = round(int(num) / int(den), 3) if int(den) else 30
+    plan = load(work / "plan.json", {})
+    plan.update({"master": "A", "fps": "30000/1001" if abs(fps - 29.97) < 0.01 else "60000/1001" if abs(fps - 59.94) < 0.01 else round(fps),
+                 "voice": "raw", "source": {"url": url, "title": info.get("title"), "start": start, "end": end},
+                 "angles": {"A": {"files": [str(dest)], "offset": 0, "adjust": {}, "crop_x": 0.5}}})
+    plan.setdefault("shorts", {})
+    save(work / "plan.json", plan)
+    print(f"{info.get('title')}\n{dest}  {v['width']}x{v['height']} {fps}fps\nnext: ./edit transcribe {project}")
+
+
 # ---------- music library (see music.py) ----------
 def cmd_music(args):
     sys.path.insert(0, str(HERE)); import music
@@ -639,5 +688,8 @@ if __name__ == "__main__":
     elif c == "color": cmd_color(a[1])
     elif c == "stills": cmd_stills(a[1], a[2:])
     elif c == "check": cmd_check(a[1])
-    elif c == "render": cmd_render(a[1], "--short" in a, "--preview" in a)
+    elif c == "render":
+        nm = a[a.index("--short") + 1] if "--short" in a and a.index("--short") + 1 < len(a) and not a[a.index("--short") + 1].startswith("--") else None
+        cmd_render(a[1], "--short" in a, "--preview" in a, nm)
+    elif c == "youtube": cmd_youtube(a[1], a[2], *(a[3:5]))
     else: sys.exit(__doc__)

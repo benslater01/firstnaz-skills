@@ -88,6 +88,18 @@ Keep chat short. Ben reads previews, not essays.
 - Same angle rules. Use `crop_x` (0 to 1) per angle or segment to keep the face centered in the 9:16 crop: decide from the stills (0.5 is center).
 - Big word-by-word captions are automatic. Usually no intro; the outro is optional.
 
+## Sermon shorts from YouTube
+
+Turns Sunday's sermon into vertical Reels/Shorts. One angle (the livestream camera), so no sync or color step.
+
+1. Find the sermon on youtube.com/@FirstNazMV: the newest video that does NOT start with "FirstNaz Online" is the sermon-only upload (usually Monday). If it isn't up yet, use the livestream and pass START END to download just the sermon.
+2. `./edit youtube <url> sermon-<YYYY-MM-DD>` (or `... <url> sermon-<date> 0:32:10 1:05:00`). Downloads to `raw/youtube.mp4` and starts `plan.json` with angle A, `"voice": "raw"` (the board mix is already clean).
+3. `./edit transcribe sermon-<date>`, then read `work/transcript.txt`.
+4. Pick moments that work for someone who doesn't go to church: a real struggle named plainly, a line worth repeating, a short story, a funny moment. Each 30 to 60 seconds, a hook in the first 3 seconds, one idea, a natural ending. Skip inside jokes, church announcements, and anything that needs the rest of the sermon to make sense.
+5. `./edit stills sermon-<date> <times>` and set `crop_x` per segment so the pastor stays centered in 9:16 (he moves; check each moment).
+6. Write each as `plan["shorts"]["<slug>"]` (same shape as `short`: `captions: true`, `outro: false`, segments; music usually off for sermon clips). `./edit check`, then `./edit render sermon-<date> --short <slug> --preview` for each and show Ben. Final: `--short <slug>` writes `out/short-<slug>.mp4`.
+7. Fix misheard names and church words in `work/transcript.json` before the final render (captions come from it).
+
 ## plan.json
 
 All times are master-clock seconds, the same clock as the transcript.

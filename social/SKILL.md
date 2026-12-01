@@ -68,7 +68,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 3. **Photos.** Open yesterday's Sunday folder. If it's empty or the photos are too large to open, tell Ben in your reply and stop (he can reply in the session once they're up, and you continue from here). Otherwise read the photos, run `photos.py sheet` on the saved files, look at the sheet once, and pick the strongest: real faces and emotion, people together, worship, baptisms, kids, the welcome team. Skip blurry, mid-blink, empty rooms, backs of heads only. Open a full photo only to check a face or a crop.
 4. **Plan 2 to 3 posts** (1 to 2 if that's all the material supports), spread across the week. Choose from:
    - **Sunday recap** (Mon or Tue): carousel of 3 to 6 photos telling one true thing that happened and why it matters to someone who wasn't there.
-   - **Reel**: from the Reel Ben filmed (ask if he got it), or a sermon moment. Write the brief for `../video-edit` (which clips, order, on-screen hook, length) and the caption.
+   - **Reel**: from the Reel Ben filmed (ask if he got it), or a **sermon short**. For sermon shorts, follow "Sermon shorts from YouTube" in `../video-edit/SKILL.md`: it runs on Ben's Mac, so attach his "FirstNaz Video" folder with list_computer_folders and request_computer_folder (Ben approves the attach). If the Mac isn't online, write the clip picks with timestamps and the captions, and tell Ben it can be rendered when the Mac is on. Show previews before final renders.
    - **Invite** (Thu or Fri): this Sunday or an event from Planning Center, written so someone can forward it to a friend. Use a real photo, or a graphic idea for Sunday Social.
    - **Seasonal**: Christmas, Easter and big events get promoted 3 to 4 weeks out, with at least one forwardable invite.
 5. **Crop** chosen photos with `photos.py crop` (feed for posts, story for Stories and Reel covers), named `<post id>-<n>.jpg`. Upload them to `Master Media/Social/Drafts/<monday>` (sharepoint_upload_file, contentBase64, conflictBehavior "replace").
@@ -79,10 +79,13 @@ The goal is reaching people in Knox County who don't go to church, and giving th
    - Write each approved caption to a file and dry-run first (no `--yes`) to check the caption and photos.
    - **Facebook**: `python3 publish.py fb --caption-file <file> --when <ISO time with -05:00/-04:00> <crops>` with `--yes`. It lands in Meta Business Suite's planner, where Ben can still edit or delete it. Record the returned post id.
    - **Instagram**: Meta has no Instagram scheduling, so use send_later to bring this session back at the approved time, then run `python3 publish.py ig --caption-file <file> <crops> --yes`. If the crops are gone from the scratchpad by then, read them back from the Drafts folder first. Record the permalink.
-   - **Reels and video** aren't automated yet: Ben posts those himself.
+   - **Reels and video**: Ben posts these himself for now (one upload in Meta Business Suite covers the Facebook and Instagram Reel; the YouTube app for the Short). The rendered file is `out/short-<slug>.mp4` on his drive.
    - Set `status` "approved", `approvedAt`, and save each post's `published` record (`{"facebook": "<post id or scheduled time>", "instagram": "<permalink>"}`) in the week file. Commit and push.
    - If Ben changes his mind: `python3 publish.py scheduled` lists waiting Facebook posts and `python3 publish.py cancel <id> --yes` removes one. A published Instagram post can only be removed in the app; tell Ben.
    - If a publish fails, stop, tell Ben exactly what failed, and never retry more than once.
+
+## Every Reel is also a YouTube Short
+Any vertical video that goes out as a Reel also goes to YouTube as a Short, the same week. For each one write: the Reel caption (Facebook and Instagram), a YouTube title (under 70 characters, the hook in plain words, no clickbait), and a 1 to 2 sentence YouTube description ending with firstnaz.net. If music with a CC BY credit was used, put the credit line in the YouTube description. Count a Reel plus its Short as one post toward the 2 to 3 a week.
 
 ## Caption rules
 - The first line is the hook, written for someone scrolling who doesn't go to church: a feeling or situation they recognize, or a true moment from Sunday.
