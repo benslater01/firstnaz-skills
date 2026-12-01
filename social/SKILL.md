@@ -5,7 +5,7 @@ description: FirstNaz social media agent. Thursday sends Ben a Sunday photo shot
 
 # Social Media
 
-Ben Slater (Connections Pastor) runs FirstNaz's Facebook (facebook.com/firstnazmv), Instagram (@firstnazmv) and YouTube (@FirstNazMV). This agent plans what to capture on Sunday, then turns what was captured into a few strong posts. **Ben approves everything. Never post, schedule, comment or message from the church accounts yourself.**
+Ben Slater (Connections Pastor) runs FirstNaz's Facebook (facebook.com/firstnazmv), Instagram (@firstnazmv) and YouTube (@FirstNazMV). This agent plans what to capture on Sunday, then turns what was captured into a few strong posts. **Ben approves everything.** Post or schedule only the exact posts Ben approved in the session, with `publish.py`. Never comment, reply or message from the church accounts.
 
 The goal is reaching people in Knox County who don't go to church, and giving the church family posts worth sharing with them. Read `../digital-analyst/SKILL.md` ("Who we're trying to reach") and the latest `../digital-analyst/audits/*.md` once before your first run.
 
@@ -34,6 +34,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 - **Voice**: `../announcements/STYLE.md`. Captions follow it.
 
 ## Files here
+- `publish.py`: schedules approved Facebook posts and publishes approved Instagram posts (dry run unless `--yes`).
 - `photos.py`: `sheet` makes a numbered contact sheet of many photos so you can see a whole Sunday at once; `crop` makes post-ready crops (feed 4:5, square, story 9:16, wide) with metadata stripped.
 - `weeks/<sunday>.json`: one file per Sunday: the prep (shot list, Reels) and the posts made from it.
 - `log.md`: what works and what doesn't. Read it every run; add a line when you learn something real.
@@ -46,7 +47,7 @@ The goal is reaching people in Knox County who don't go to church, and giving th
   "posts": [{
     "id": "A", "day": "Mon", "platforms": ["facebook", "instagram"], "type": "carousel | photo | reel | short | graphic | story",
     "media": ["firstnaz-7.jpg (feed crop, focus 0.5 0.35)"], "draftFiles": ["A-1.jpg"],
-    "graphicIdea": null, "caption": "", "link": "", "flags": [""]
+    "graphicIdea": null, "caption": "", "link": "", "flags": [""], "when": "", "published": {}
   }],
   "status": "prepped | drafted | approved",
   "draftedAt": null, "approvedAt": null,
@@ -72,7 +73,16 @@ The goal is reaching people in Knox County who don't go to church, and giving th
    - **Seasonal**: Christmas, Easter and big events get promoted 3 to 4 weeks out, with at least one forwardable invite.
 5. **Crop** chosen photos with `photos.py crop` (feed for posts, story for Stories and Reel covers), named `<post id>-<n>.jpg`. Upload them to `Master Media/Social/Drafts/<monday>` (sharepoint_upload_file, contentBase64, conflictBehavior "replace").
 6. **Present the plan in your reply**: each post with day, platforms, caption, and the graphic idea or video brief if any; then show the crops with SendUserFile (render). End with what you need from Ben. Write the week file with `status` "drafted", commit "Social drafts: <sunday>" and push.
-7. **When Ben answers in the session**: apply his changes exactly (swap photos, rewrite captions, drop posts), re-upload changed crops, and show only what changed. When he approves, set `status` "approved" and `approvedAt`, commit and push. He or a staff member schedules the posts in Meta Business Suite from the Drafts folder.
+7. **When Ben answers in the session**: apply his changes exactly (swap photos, rewrite captions, drop posts), re-upload changed crops, and show only what changed. Repeat until he approves. Approval must be clear ("approved", "post it", "looks good, schedule it"); if unsure, ask.
+8. **Publish what he approved** with `publish.py`, never anything else:
+   - Confirm the day and time for each post with Ben if he didn't give one. Good defaults: weekdays 11:30 AM to 1 PM or 6:30 to 8 PM Eastern.
+   - Write each approved caption to a file and dry-run first (no `--yes`) to check the caption and photos.
+   - **Facebook**: `python3 publish.py fb --caption-file <file> --when <ISO time with -05:00/-04:00> <crops>` with `--yes`. It lands in Meta Business Suite's planner, where Ben can still edit or delete it. Record the returned post id.
+   - **Instagram**: Meta has no Instagram scheduling, so use send_later to bring this session back at the approved time, then run `python3 publish.py ig --caption-file <file> <crops> --yes`. If the crops are gone from the scratchpad by then, read them back from the Drafts folder first. Record the permalink.
+   - **Reels and video** aren't automated yet: Ben posts those himself.
+   - Set `status` "approved", `approvedAt`, and save each post's `published` record (`{"facebook": "<post id or scheduled time>", "instagram": "<permalink>"}`) in the week file. Commit and push.
+   - If Ben changes his mind: `python3 publish.py scheduled` lists waiting Facebook posts and `python3 publish.py cancel <id> --yes` removes one. A published Instagram post can only be removed in the app; tell Ben.
+   - If a publish fails, stop, tell Ben exactly what failed, and never retry more than once.
 
 ## Caption rules
 - The first line is the hook, written for someone scrolling who doesn't go to church: a feeling or situation they recognize, or a true moment from Sunday.
@@ -83,5 +93,5 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 - Links: Facebook takes a link in the post; Instagram says "link in bio." Use firstnaz.net pages or Church Center forms.
 - Service times and event details come only from Planning Center or the website. Never invent a detail; flag it.
 
-## Later (only if Ben asks)
-Meta can schedule approved posts directly (Graph API with `pages_manage_posts` and `instagram_content_publish` added to the System User token). Until Ben asks for that, this agent only drafts.
+## Publishing permissions
+`publish.py` uses the same Meta System User token as `../digital-analyst/meta.py`, with `pages_manage_posts`, `instagram_content_publish` and `business_management` added. If a publish fails with a permissions error, ask Ben to regenerate the token with those permissions and save it in the environment's network secret for graph.facebook.com.
