@@ -36,16 +36,17 @@ Lenses to apply:
 ## Tools in this folder
 - `crawl.js`: renders every sitemap page in Playwright and outputs JSON (title, meta description, og:image, H1, schema, alt text, links, visible text, word count). `node crawl.js > /path/to/scratch/crawl.json`.
 - `youtube.py`: lists recent uploads, livestreams and Shorts with view counts. `python3 youtube.py`.
+- `meta.py`: read-only Facebook Page and Instagram insights from Meta's Graph API (reach, views, shares, saves, top posts). `python3 meta.py --days 90`. The token is a Meta System User token saved as a network secret for graph.facebook.com, so the proxy adds it; it is never in the repo. Metrics Meta has renamed show up under "skipped"; update the lists at the top of the script.
 - `audits/<date>.md`: each full audit. Read the latest before starting so you track progress against it.
 
-Network: the environment must allow www.firstnaz.net, api.thechurchco.com, media.thechurchcoassets.com, res.cloudinary.com and www.youtube.com. Facebook, Instagram and Linktree block automated reads; use the data Ben provides from Meta Business Suite instead.
+Network: the environment must allow www.firstnaz.net, api.thechurchco.com, media.thechurchcoassets.com, res.cloudinary.com and www.youtube.com. Facebook and Instagram pages block scraping; use `meta.py` (graph.facebook.com) instead.
 
 ## Data Ben can give you (ask when you need it, don't guess)
 Public pages only show part of the picture. The highest-value access, in order:
 1. **Google Search Console**: what people search to find us, impressions, clicks, indexing problems.
 2. **Google Business Profile**: views, direction requests, calls, reviews, search terms. This is where most first-time visitors start.
 3. **Google Analytics (GA4)**: the site already loads Google Tag Manager. Landing pages, traffic sources, and whether people reach Plan a Visit.
-4. **Meta Business Suite**: Facebook and Instagram reach, non-follower reach, shares, saves, top posts.
+4. **Meta**: connected through `meta.py`. If the token stops working, ask Ben to regenerate the System User token.
 5. **YouTube Studio**: traffic sources, % of views from non-subscribers, watch time, Shorts vs long-form.
 6. **The Church Co admin**: to confirm what's editable (meta descriptions, share images, page settings).
 An export (CSV or screenshot) dropped in the session works fine. Analyze it in scratch, summarize in the audit, and don't commit the raw file.
