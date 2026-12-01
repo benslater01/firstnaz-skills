@@ -13,7 +13,8 @@ Read-only (analytics.readonly, webmasters.readonly). The login is stored in the 
 Google Cloud project needs these APIs turned on: Google Analytics Data API, Google Analytics Admin API,
 Google Search Console API.
 """
-import base64, hashlib, http.server, json, os, secrets, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request, webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import base64, hashlib, json, os, secrets, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request, webbrowser
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -59,7 +60,7 @@ def login(client_file):
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     state, got = secrets.token_urlsafe(16), {}
 
-    class H(http.server.BaseHTTPRequestHandler):
+    class H(BaseHTTPRequestHandler):
         def do_GET(self):
             got.update({k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).items()})
             self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
@@ -68,7 +69,7 @@ def login(client_file):
         def log_message(self, *a):
             pass
 
-    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    srv = HTTPServer(("127.0.0.1", 0), H)
     redirect = f"http://127.0.0.1:{srv.server_port}"
     url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": c["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPES,
