@@ -1,0 +1,108 @@
+{
+  "sunday": "2026-12-06",
+  "status": "draft",
+  "proposalSentAt": null,
+  "host": null,
+  "options": [
+    {
+      "id": "A",
+      "title": "Christmas Experience",
+      "when": "Next Sunday, December 13, 6 PM, Family Life Center",
+      "source": "Church newsletter (Nov 25), Planning Center calendar, Weekly Guide, Christmas Experience slide",
+      "why": "Church-wide family event one week out, and it hasn't been announced from the stage yet. Best invite window.",
+      "bullets": [
+        "December fills up fast, so if you're hoping for one evening where your family can slow down and enjoy the season together, put next Sunday night on your calendar.",
+        "The Christmas Experience is Sunday, December 13, at 6 PM in the Family Life Center, with music, treats, and drinks for the whole family.",
+        "It's one of the easiest invitations you'll make all year, so think of a neighbor or friend who'd enjoy it and ask them to come with you this week."
+      ],
+      "flags": [
+        "The newsletter also asks for cookie bakers (3 dozen or more, dropped off at the church kitchen Friday, Dec 11 or Sunday morning, Dec 13, sign-up link in the newsletter). I left it out to keep one ask. Say the word and I'll make it a separate announcement."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Turn the Tide: last Sunday for tags",
+      "when": "Tags available today only (last Sunday); gifts back by Sunday, December 13",
+      "source": "Church newsletter (Nov 25), your Nov 25 answer on the tree",
+      "why": "Last chance to pick up a tag. Knox County impact, and anyone in the room can do it.",
+      "bullets": [
+        "Today is the last Sunday to pick up a gift tag for Turn the Tide, which helps make Christmas happen for kids right here in our community.",
+        "Each tag on the tree in the lobby has a real child's Christmas wish written on it, so you'll know exactly what to shop for.",
+        "If you grab one on your way out, bring the gift back to that same tree by next Sunday, December 13, so it reaches the family in time for Christmas."
+      ],
+      "flags": [
+        "The newsletter also mentions grocery bags with a list of food items for local students, but doesn't say where the bags are. I left it out. Tell me where they are if you want it added."
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Two services starting next Sunday",
+      "when": "December 13 through January 10 (11:30 returns January 17)",
+      "source": "Your Nov 25 reply, church newsletter (Nov 25), Weekly Guide",
+      "why": "Next Sunday is the first week without the 11:30. Worth one more reminder for that crowd.",
+      "bullets": [
+        "If you usually come to the 11:30 service, here's a quick heads-up so next Sunday doesn't catch you off guard.",
+        "Starting December 13, the 11:30 service is taking a short break for the holidays, so we'll have two services, at 8:30 and 10:00 AM.",
+        "The 11:30 comes back on January 17, and until then you can just pick whichever earlier service works best for your family."
+      ],
+      "flags": [
+        "Planning Center's calendar still shows the 11:30 AM Sunday Worship on Dec 13, 20, 27, Jan 3 and Jan 10. You may want those removed so Church Center matches."
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Baptisms next Sunday",
+      "when": "Sunday, December 13, in both services (8:30 and 10:00)",
+      "source": "Your Nov 25 reply, Weekly Guide",
+      "why": "Sign-up item one week out. Last Sunday to ask before it happens.",
+      "bullets": [
+        "If you've decided to follow Jesus but haven't been baptized yet, next Sunday is a great chance to take that step with your church family cheering you on.",
+        "We'll be celebrating baptisms in both services on December 13, at 8:30 and 10:00.",
+        "If you're ready, or you have questions and want to talk it through first, let us know on the Next Steps form using the QR code in front of you."
+      ],
+      "flags": [
+        "No sign-up deadline in any source. If there's a cutoff this week, tell me and I'll add it."
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Next Step U: SHAPEd for Ministry",
+      "when": "Sunday, December 13, after the 10:00 service",
+      "source": "Connections calendar, Weekly Guide",
+      "why": "Sign-up class one week out.",
+      "bullets": [
+        "A lot of people want to serve but aren't sure where they'd fit, and SHAPEd for Ministry is a class designed to help you figure that out.",
+        "You'll look at your gifts, passions, personality, and experiences, and start to see how God has wired you to make a difference.",
+        "It meets next Sunday, December 13, right after the 10:00 service, and you can sign up through the Next Steps form using the QR code in front of you."
+      ],
+      "flags": [
+        "No room is listed anywhere for the class. Add one if you want it said."
+      ]
+    }
+  ],
+  "skipped": [
+    "FirstNaz Online Shop (new slide added Nov 25, firstnaz.net/shop): merch, not a policy fit for spoken time. Good on the pre-service loop. Tell me if you want it spoken.",
+    "Salvation Army Red Kettle bell ringers (Kroger, Thu Dec 10 and 17, sign up at the Connection Center): a fair serve ask, but it would be a sixth option. Bulletin or slides.",
+    "Christmas Experience cookie bakers: folded into a flag on A.",
+    "Prime Time Christmas Dinner (today, Dec 6, 4 PM, Foster Ministry Center, ages 55+): one age group, and it's the same afternoon.",
+    "Women's Ministry Christmas Party (Thu Dec 10, 6 to 8 PM, Ministry House): one group, newsletter has it.",
+    "Christmas Eve Carols by Candlelight (Dec 24, 4 and 6 PM): better on Dec 13 or 20; invite cards are already in the lobby.",
+    "Pray First (Wed Dec 2): happens before Sunday. Hymn Sing (Dec 27): smaller group. Night of Worship (Dec 20, Lexington FirstNaz): no details in any source.",
+    "Board and Staff Christmas Party (Dec 8): staff only. Update Your Info (newsletter): logistics.",
+    "No new announcement requests in your inbox in the last 2 weeks, and nothing new from Joe or Mark for Sunday."
+  ],
+  "notes": [
+    "No Service Host is on the Dec 6 Weekend Services plan in Planning Center, so the final goes to Joe and Mark only. I'll re-check Friday in case someone gets added.",
+    "My top two are A and B. If you want a third, I'd add C, since next Sunday is the first week without the 11:30.",
+    "Housekeeping: GitHub access works again, so I marked 11.29 as sent (Joe, Mark and Jadon, Nov 27) and its Word doc link is live now."
+  ],
+  "picked": [],
+  "final": [],
+  "sentAt": null,
+  "sentTo": [],
+  "recommended": [
+    "A",
+    "B"
+  ],
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7BD12A9F4C-2364-47E0-BD45-951A999498D3%7D&file=2026-12-06%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+}

@@ -1,6 +1,6 @@
 {
   "sunday": "2026-11-29",
-  "status": "approved",
+  "status": "sent",
   "proposalSentAt": "2026-11-22T16:30:00Z",
   "host": "Jadon Bird (Service Host in Planning Center)",
   "options": [
@@ -74,7 +74,8 @@
     "Found the newsletter (from churchoffice@, \"What's Happening at FirstNaz?\"). It's now a weekly source, including when it's in Deleted Items.",
     "v3: rewrote everything (including New Here) in fuller, more natural sentences. Ben should reply to the v3 email; also accept replies to v1 or v2.",
     "Ben replied Nov 25: B, plus his own baptisms (Dec 13, both services, Next Steps form) and the 11:30 break (two services, 8:30 and 10:00 AM, from Dec 13 until the new year).",
-    "Jadon's email is saved in OneDrive announcement-hosts.json."
+    "Jadon's email is saved in OneDrive announcement-hosts.json.",
+    "Sent Nov 27 to Joe, Mark and Jadon (Ben CC'd). Status saved Dec 1 once GitHub push access was back."
   ],
   "picked": [
     "B"
@@ -104,8 +105,12 @@
       ]
     }
   ],
-  "sentAt": null,
-  "sentTo": [],
+  "sentAt": "2026-11-27T17:49:15Z",
+  "sentTo": [
+    "Joe Proudfoot",
+    "Mark Owen",
+    "Jadon Bird"
+  ],
   "recommended": [
     "A",
     "B"
