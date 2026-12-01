@@ -6,3 +6,6 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 - Instagram Reels reach more than feed posts (median 766 vs 510).
 - YouTube Shorts get 1K to 10K views; full sermon clips get about 60. Humor travels ("Wrong answers only", 9.9K).
 - Reach per post fell from September to November on both Facebook and Instagram.
+
+## Ideas Ben likes
+- 2026-12-01: Seamless swipe carousel (Battle Creek Church, Instagram, Christmas 2026: "It's tiiiiime for Christmas"). One stretched word runs across 5 slides and resolves on the last one. 446 likes and 246 shares: the share count is the point. Borrow the mechanic, not the words. Build as one 5400x1350 design and cut it with `photos.py split`.

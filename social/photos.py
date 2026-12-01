@@ -5,6 +5,10 @@ resizes. It never generates, retouches, adds, or removes anything in a photo.
   python3 photos.py sheet <out.jpg> <photo> [<photo> ...]
       Numbered contact sheet (4 across) so you can look at a whole Sunday in one image.
 
+  python3 photos.py split <wide.jpg> <out-prefix> [slides]
+      Cut one wide design (e.g. a 5400x1350 seamless carousel made in Canva or Sunday Social)
+      into equal 1080x1350 slides: <out-prefix>-1.jpg ... (default 5 slides).
+
   python3 photos.py crop <photo> <out.jpg> <format> [focusX focusY]
       format: feed (1080x1350, 4:5), square (1080x1080), story (1080x1920, 9:16),
               wide (1200x630, link/Facebook)
@@ -54,10 +58,21 @@ def crop(src, out, fmt, fx=0.5, fy=0.4):
     print(out, (tw, th))
 
 
+def split(src, prefix, n=5):
+    im = load(src)
+    im = im.resize((1080 * n, 1350), Image.LANCZOS) if im.size != (1080 * n, 1350) else im
+    for i in range(n):
+        out = f"{prefix}-{i + 1}.jpg"
+        im.crop((i * 1080, 0, (i + 1) * 1080, 1350)).save(out, "JPEG", quality=92, optimize=True)
+        print(out)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "sheet" and len(sys.argv) > 3:
         sheet(sys.argv[2], sys.argv[3:])
+    elif cmd == "split" and len(sys.argv) in (4, 5):
+        split(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) == 5 else 5)
     elif cmd == "crop" and len(sys.argv) in (5, 7):
         crop(sys.argv[2], sys.argv[3], sys.argv[4], *map(float, sys.argv[5:7]))
     else:
