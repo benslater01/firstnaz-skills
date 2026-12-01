@@ -1,7 +1,7 @@
 {
   "sunday": "2026-12-06",
-  "status": "draft",
-  "proposalSentAt": null,
+  "status": "proposed",
+  "proposalSentAt": "2026-12-01T19:58:24Z",
   "host": null,
   "options": [
     {
