@@ -39,13 +39,15 @@ Lenses to apply:
 - `meta.py`: read-only Facebook Page and Instagram insights from Meta's Graph API (reach, views, shares, saves, top posts). `python3 meta.py --days 90`. The token is a Meta System User token saved as a network secret for graph.facebook.com, so the proxy adds it; it is never in the repo. Metrics Meta has renamed show up under "skipped"; update the lists at the top of the script.
 - `audits/<date>.md`: each full audit. Read the latest before starting so you track progress against it.
 
+- `google.py`: Google Analytics (GA4) and Search Console report: totals vs the previous period, traffic sources, landing pages, cities, key events, and the searches (brand vs non-brand) that bring people to the site. It runs **on Ben's Mac** (`./edit google report`, login in the macOS Keychain) and saves `google-<date>.md` and `.json` to Ben's OneDrive folder **Digital Audit**. From the cloud, read the newest file there with the Microsoft 365 connector (sharepoint_folder_search "Digital Audit"). If it's older than a month, ask Ben to run `./edit google report` (or run it yourself in a session attached to his Mac). Watch non-brand search clicks and new users from Organic Search: those are people who didn't already know FirstNaz.
+
 Network: the environment must allow www.firstnaz.net, api.thechurchco.com, media.thechurchcoassets.com, res.cloudinary.com and www.youtube.com. Facebook and Instagram pages block scraping; use `meta.py` (graph.facebook.com) instead.
 
 ## Data Ben can give you (ask when you need it, don't guess)
 Public pages only show part of the picture. The highest-value access, in order:
-1. **Google Search Console**: what people search to find us, impressions, clicks, indexing problems.
+1. **Google Search Console**: connected through `google.py`. Indexing problems still need a screenshot from the Pages report.
 2. **Google Business Profile**: views, direction requests, calls, reviews, search terms. This is where most first-time visitors start.
-3. **Google Analytics (GA4)**: the site already loads Google Tag Manager. Landing pages, traffic sources, and whether people reach Plan a Visit.
+3. **Google Analytics (GA4)** and **Search Console**: connected through `google.py` (see above).
 4. **Meta**: connected through `meta.py`. If the token stops working, ask Ben to regenerate the System User token.
 5. **YouTube Studio**: traffic sources, % of views from non-subscribers, watch time, Shorts vs long-form.
 6. **The Church Co admin**: to confirm what's editable (meta descriptions, share images, page settings).

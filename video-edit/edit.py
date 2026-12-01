@@ -15,6 +15,7 @@ Commands (run from anywhere; PROJECT is a project folder with raw/ and broll/):
   youtube URL PROJECT [START END]
                              pull a FirstNaz YouTube video (e.g. the sermon) into PROJECT/raw/ and
                              start a one-angle plan; START/END (h:mm:ss) download only that part
+  google [login FILE|report]  Analytics + Search Console report, saved to OneDrive (digital-analyst/google.py)
   post ...                   post an approved short as Reel / YouTube Short (see post.py)
   music [seed|fetch MOOD|scan|pick MOOD]   self-managing music library (see music.py)
 
@@ -693,6 +694,9 @@ if __name__ == "__main__":
         nm = a[a.index("--short") + 1] if "--short" in a and a.index("--short") + 1 < len(a) and not a[a.index("--short") + 1].startswith("--") else None
         cmd_render(a[1], "--short" in a, "--preview" in a, nm)
     elif c == "youtube": cmd_youtube(a[1], a[2], *(a[3:5]))
+    elif c == "google":
+        sys.path.insert(0, str(HERE.parent / "digital-analyst")); import google
+        google.main(a[1:])
     elif c == "post":
         sys.path.insert(0, str(HERE)); import post
         post.main(a[1:], ROOT)
