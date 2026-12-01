@@ -8,6 +8,7 @@ Automations for Mount Vernon First Church of the Nazarene, run by Claude schedul
 | [weekly-guide](weekly-guide/SKILL.md) | Weekly Guide email to volunteers, leaders and board | Wed proof, Thu/Fri follow-up and send |
 | [announcements](announcements/SKILL.md) | Sunday morning announcements | Tue proposal, Fri final |
 | [digital-analyst](digital-analyst/SKILL.md) | Website, SEO and social media audits focused on reaching people who don't go to church. Latest audit in `digital-analyst/audits/` | On demand |
+| [social](social/SKILL.md) | Weekly social plan: real Sunday photos from OneDrive, captions, crops, clip ideas, sent to Ben for approval | Mon plan, Wed follow-up |
 | [video-edit](video-edit/SKILL.md) | Two-angle talking-head edits: sync, color match, cuts, b-roll, music, captions, vertical shorts. Runs on Ben's Mac | On demand |
 
 GitHub Pages serves this repo at https://benslater01.github.io/firstnaz-skills/ (sermon notes widget, Weekly Guide images, announcement Word docs).
