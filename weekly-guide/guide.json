@@ -1,6 +1,6 @@
 {
   "status": "proofed",
-  "proofSentAt": "2026-12-02T20:50:19Z",
+  "proofSentAt": "2026-12-03T18:49:25Z",
   "sendDate": "2026-12-04",
   "subject": "FirstNaz Weekly Guide",
   "greeting": "Hi team,",
@@ -17,6 +17,12 @@
     "Father’s Table Food Pantry (Every Wednesday @ 4p AND the 4th Saturday of the Month)"
   ],
   "upcoming": [
+    {
+      "date": "2026-12-13",
+      "label": "December 13",
+      "title": "Turn the Tide Gift Deadline",
+      "detail": "(bring gifts back to the tree in the lobby)"
+    },
     {
       "date": "2026-12-13",
       "label": "December 13",
@@ -40,6 +46,12 @@
       "label": "December 13",
       "title": "Christmas Experience",
       "detail": "(6p in the Family Life Center)"
+    },
+    {
+      "date": "2026-12-20",
+      "label": "December 20",
+      "title": "Night of Worship at Lexington FirstNaz",
+      "detail": "(6p)"
     },
     {
       "date": "2026-12-24",
@@ -71,7 +83,7 @@
   ],
   "sermon": {
     "title": "Do you believe?",
-    "videoId": "l-JkitXJONE",
+    "videoId": "m5UC_hesPqo",
     "blurb": "Missed Sunday’s message? Catch up anytime and be encouraged by God’s Word. Listen online and stay connected to what God is doing in our church family."
   },
   "footer": [
