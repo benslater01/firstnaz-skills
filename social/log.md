@@ -12,4 +12,4 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 - 2026-12-01: Ben approved "Come hooooome for Christmas" for Christmas Eve. Plan in `campaigns/christmas-2026.md`. Monday runs: check its status and include it in the week of Dec 6.
 
 ## Ads
-- 2026-12-03: Lexington Night of Worship + Baptisms (Dec 20). Built paused via API: campaign 120251084245250789, ad set 120251084245880789 (reach, 15 mi Lexington, 18-65+, Dec 10 to 20, $50 lifetime placeholder), two ads testing photo 3 vs photo 4 from `Master Media/Social/Lexington Ad`. Ben turns it on. Note: the Meta app had to be switched to Live before the API could create ads.
+- 2026-12-03: Lexington Night of Worship + Baptisms (Dec 20). Built via API: campaign 120251084245250789, ad set 120251084245880789 (reach, 15 mi Lexington, 18-65+, Dec 8 to 20, $70 lifetime), two ads testing photo 3 vs photo 4 from `Master Media/Social/Lexington Ad`. Ben approved; turned on Dec 3. CTA: Next Steps form, Sign Up button. Note: the Meta app had to be switched to Live before the API could create ads.
