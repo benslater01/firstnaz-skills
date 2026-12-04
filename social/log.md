@@ -13,3 +13,6 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 
 ## Ads
 - 2026-12-03: Lexington Night of Worship + Baptisms (Dec 20). Built via API: campaign 120251084245250789, ad set 120251084245880789 (reach, 15 mi Lexington, 18-65+, Dec 8 to 20, $70 lifetime), two ads testing photo 3 vs photo 4 from `Master Media/Social/Lexington Ad`. Ben approved; turned on Dec 3. CTA: Next Steps form, Sign Up button. Note: the Meta app had to be switched to Live before the API could create ads.
+
+## Posts
+- 2026-12-04 12:15 PM: Nov 29 Sunday carousel (3 photos: worship with crowd, lobby laugh, singer with nativity backdrop). "Christmas is starting to show up on Sunday mornings." Facebook post 102035151530396_1213897854499481 (firstnaz.net link). Instagram https://www.instagram.com/p/DgiOCHDoYPZ/ (link in bio).
