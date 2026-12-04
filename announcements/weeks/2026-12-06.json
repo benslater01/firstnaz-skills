@@ -1,6 +1,6 @@
 {
   "sunday": "2026-12-06",
-  "status": "proposed",
+  "status": "sent",
   "proposalSentAt": "2026-12-01T19:58:24Z",
   "host": null,
   "options": [
@@ -94,12 +94,46 @@
   "notes": [
     "No Service Host is on the Dec 6 Weekend Services plan in Planning Center, so the final goes to Joe and Mark only. I'll re-check Friday in case someone gets added.",
     "My top two are A and B. If you want a third, I'd add C, since next Sunday is the first week without the 11:30.",
-    "Housekeeping: GitHub access works again, so I marked 11.29 as sent (Joe, Mark and Jadon, Nov 27) and its Word doc link is live now."
+    "Housekeeping: GitHub access works again, so I marked 11.29 as sent (Joe, Mark and Jadon, Nov 27) and its Word doc link is live now.",
+    "Ben replied Dec 2: \"A, C, D, E\". That's 5 with New Here, over the 4 cap, so the final is New Here plus the first 3 he wrote (A, C, D); E (SHAPEd) dropped and Ben told.",
+    "Friday re-check: only Ben is Service Host on the Dec 6 plan, so no extra host."
   ],
-  "picked": [],
-  "final": [],
-  "sentAt": null,
-  "sentTo": [],
+  "picked": [
+    "A",
+    "C",
+    "D"
+  ],
+  "final": [
+    {
+      "title": "Christmas Experience",
+      "bullets": [
+        "December fills up fast, so if you're hoping for one evening where your family can slow down and enjoy the season together, put next Sunday night on your calendar.",
+        "The Christmas Experience is Sunday, December 13, at 6 PM in the Family Life Center, with music, treats, and drinks for the whole family.",
+        "It's one of the easiest invitations you'll make all year, so think of a neighbor or friend who'd enjoy it and ask them to come with you this week."
+      ]
+    },
+    {
+      "title": "Two services starting next Sunday",
+      "bullets": [
+        "If you usually come to the 11:30 service, here's a quick heads-up so next Sunday doesn't catch you off guard.",
+        "Starting December 13, the 11:30 service is taking a short break for the holidays, so we'll have two services, at 8:30 and 10:00 AM.",
+        "The 11:30 comes back on January 17, and until then you can just pick whichever earlier service works best for your family."
+      ]
+    },
+    {
+      "title": "Baptisms next Sunday",
+      "bullets": [
+        "If you've decided to follow Jesus but haven't been baptized yet, next Sunday is a great chance to take that step with your church family cheering you on.",
+        "We'll be celebrating baptisms in both services on December 13, at 8:30 and 10:00.",
+        "If you're ready, or you have questions and want to talk it through first, let us know on the Next Steps form using the QR code in front of you."
+      ]
+    }
+  ],
+  "sentAt": "2026-12-04T17:49:35Z",
+  "sentTo": [
+    "Joe Proudfoot",
+    "Mark Owen"
+  ],
   "recommended": [
     "A",
     "B"
