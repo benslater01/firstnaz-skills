@@ -1,110 +1,54 @@
 {
   "series": "Christmas at the Movies",
-  "weekDate": "Week 1 · November 29",
-  "sermonTitle": "Believe",
-  "scripture": "Luke 1:26-38",
+  "weekDate": "Week 2 · December 6",
+  "sermonTitle": "You Were Made for More",
+  "scripture": "Ephesians 1:3-14, 1 Peter 2:9-10, Genesis 1-3, Romans 8:14-17, 2 Corinthians 5:17, Romans 5:8",
   "buildingBlocksTitle": "",
   "buildingBlocks": [],
   "outline": {
-    "title": "The Polar Express",
-    "reference": "Luke 1:26-38",
+    "title": "The Santa Clause",
+    "reference": "Ephesians 1:3-14, 1 Peter 2:9-10, Genesis 1-3, Romans 8:14-17, 2 Corinthians 5:17, Romans 5:8",
     "points": [
       {
         "label": "Theme",
         "ref": "",
         "subpoints": [
           {
-            "template": "Do you {blank}?",
-            "answers": [
-              "believe"
-            ]
-          },
-          {
-            "template": "The deeper question is: {blank}?",
-            "answers": [
-              "What will I do because I believe"
-            ]
+            "template": "Are you living out the identity God has for you, or are you settling for something less?"
           }
         ]
       },
       {
-        "label": "Mary’s Extraordinary Faith",
+        "label": "Made for Relationship",
         "ref": "",
         "subpoints": [
           {
-            "template": "Faith is often most {blank} when life is most {blank}.",
-            "answers": [
-              "revealed",
-              "interrupted"
-            ]
-          },
+            "template": "You were made for a relationship with God",
+            "detail": "Imago Dei – image of God"
+          }
+        ]
+      },
+      {
+        "label": "A New Identity",
+        "ref": "",
+        "subpoints": [
           {
-            "template": "You don’t have to {blank} to still trust God.",
-            "answers": [
-              "understand the reasons"
-            ]
-          },
+            "template": "You are given a new identity in Christ",
+            "detail": "Jesus didn’t come to make your life better – he came to give new life"
+          }
+        ]
+      },
+      {
+        "label": "Extraordinary Purposes",
+        "ref": "",
+        "subpoints": [
           {
-            "template": "God’s power isn’t limited by what {blank}.",
-            "answers": [
-              "seems possible to us"
-            ]
-          },
-          {
-            "template": "Extraordinary faith starts with a simple {blank}.",
-            "answers": [
-              "“yes” to God"
-            ]
+            "template": "You are invited to live out His extraordinary purposes"
           }
         ]
       }
     ],
     "notesPlaceholder": "Jot down anything from the message you want to remember..."
   },
-  "discussion": [
-    {
-      "title": "Reflection on the Sermon",
-      "questions": [
-        "Think back through the sermon and review your notes. What stood out to you, challenged you, or caused you to think differently?"
-      ]
-    },
-    {
-      "title": "Believing When Life Gets Interrupted",
-      "intro": "Read Luke 1:26–29. Mary's life was suddenly interrupted by an unexpected message from God. Faith is often most revealed when life is most interrupted.",
-      "questions": [
-        "Can you think of a time when something unexpected interrupted your plans? How did you respond?",
-        "Why do you think unexpected circumstances can make it difficult to trust God?",
-        "How might God use life's interruptions to accomplish something greater than we can see?"
-      ]
-    },
-    {
-      "title": "Trusting When You Don't Understand",
-      "intro": "Read Luke 1:30–34. Mary was told she would give birth to the Son of God, but she couldn't fully understand how it would happen.",
-      "questions": [
-        "Have you ever found yourself in a situation where you knew God was leading you somewhere but didn't understand the reasons or the details?",
-        "Why is it difficult to trust God when we don't have all the answers?",
-        "What is the difference between needing to understand everything and choosing to trust the One who does?"
-      ]
-    },
-    {
-      "title": "Believing God for the Impossible",
-      "intro": "Read Luke 1:35–37. The angel tells Mary that nothing is impossible with God.",
-      "questions": [
-        "What things seem impossible or unlikely in your life right now?",
-        "How do your circumstances sometimes shape what you believe God can or cannot do?",
-        "Is there an area where you have allowed what seems possible to you to become a limit on what you believe God can accomplish?",
-        "What would it look like to trust God's power rather than your own understanding?"
-      ]
-    },
-    {
-      "title": "Saying Yes to God",
-      "intro": "Read Luke 1:38. Mary responds to God's extraordinary invitation by saying, \"I am the Lord's servant... May your word to me be fulfilled.\" Extraordinary faith starts with a simple yes to God.",
-      "questions": [
-        "Why do you think saying yes to God can sometimes be difficult?",
-        "What fears, questions, excuses, or uncertainties keep us from fully surrendering to Him?",
-        "Is there an area of your life where God is asking you to trust Him and take a step of faith?",
-        "What would your next yes to God look like?"
-      ]
-    }
-  ]
+  "discussion": []
 }
