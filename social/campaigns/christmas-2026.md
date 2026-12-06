@@ -17,16 +17,21 @@ If it's been a while since you've been to church, Christmas Eve is a really good
 (Times and length from Planning Center: "Christmas Eve Candlelight Service" 4:00 to 5:00 PM and 6:00 to 7:00 PM.)
 
 ## Schedule
-- Wed, Dec 9, about 12:00 PM Eastern: carousel on Facebook (scheduled with publish.py) and Instagram (published at that time).
+- Thu, Dec 17, 12:15 PM Eastern (moved from Dec 9 by Ben to be closer to Christmas Eve): carousel on Facebook (scheduled, post 102035151530396_1217066997515900) and Instagram (send_later publishes at that time).
 - Dec 22 or 23: share to Stories, with a "see you Thursday" line.
 - Christmas Experience (Dec 13, 6 PM) and Night of Worship (Dec 20, 6 PM) get their own simpler posts.
 
 ## Status
-- [ ] Design dropped in OneDrive
-- [ ] Split, shown to Ben, approved
+- [x] Design dropped in OneDrive (Christmas Eve Carousel.jpg, 4320x1080; Ben kept "It's tiiiiime for" and left date/address to the caption)
+- [x] Split, shown to Ben, approved Dec 6
 - [ ] Facebook scheduled / Instagram published
 
 ## Dec 6 review of first draft
 - Slide text crossed the last seam (CHRISTMAS EVE and 4 & 6 PM split between slides). Everything after the stretched word must sit fully on the last slide, 80 px from its edges.
 - Missing date and address: add Thursday, Dec 24 and 807 Coshocton Ave.
 - Draft used Battle Creek's exact words ("It's tiiiiime for"); suggested "Come hooooome for Christmas" instead.
+
+## Final caption (approved Dec 6)
+Christmas Eve is a really good night to come back to church. Candlelight services are Thursday, Dec 24 at 4 and 6 PM at 807 Coshocton Ave.
+
+Learn more at the link in bio (Facebook: at firstnaz.net), and send this to a friend you'd love to bring.
