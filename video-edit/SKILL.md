@@ -86,7 +86,7 @@ Keep chat short. Ben reads previews, not essays.
 **Vertical short.**
 - 30 to 60 seconds (or what the brief says). Find the strongest self-contained moment: a hook in the first 3 seconds, one clear idea, a natural ending. It can join two or three non-adjacent bits if it flows.
 - Same angle rules. Use `crop_x` (0 to 1) per angle or segment to keep the face centered in the 9:16 crop: decide from the stills (0.5 is center).
-- Big word-by-word captions are automatic. Usually no intro; the outro is optional.
+- Big captions are automatic: whole phrases (up to ~8 words, wrapped to two short lines), held through brief pauses so they don't flicker card to card, with a sentence's last word kept on its line. Ben disliked 3-word cards that switched constantly. Tune per section with `caption_words` / `caption_chars`. Usually no intro; the outro is optional.
 
 ## Sermon shorts from YouTube
 
@@ -162,6 +162,8 @@ All times are master-clock seconds, the same clock as the transcript.
 - `*_preview.mp4`: 640x360 / 360x640, fast and rough. For approval only.
 - Audio: high-pass at 80 Hz and light denoise on the voice (`"denoise": false` to skip), then loudness normalized.
   `"voice": "raw"` at the top of plan.json keeps the voice as recorded: no high-pass or denoise, and loudness comes from one fixed gain (measured in a first pass) plus a fast limiter on the few peaks it pushes past -1.5 dBTP. Use it when the source is already pro audio. (One-pass `loudnorm` rides the level like a compressor, which audibly changes a clean voice.)
+  `"voice_file": "voice_clean.wav"` (relative to `work/`, or absolute) takes the voice from a prepared track on the master clock instead of the master camera file; video still comes from the angles. Use it when a voice needs cleanup the render can't do. Ben's rule: cleanup must never change the voice itself and must not sound AI-processed, so stick to classic filters: take the lav's main channel for both sides (the second channel is often the same mic, quieter), high-pass ~70 Hz, very narrow notches on hum (60/120/180 Hz), a light `adeclick`, and lower only the pauses (no voiced speech within ~0.25 s) by about 9 dB for breaths and clicks. Check that speech regions are unchanged before using it.
+- Cut points: transcript word times can be off by up to ~0.5 s. Before previewing, check every cut that jumps in time against the audio level (10 ms steps): each edge should sit in real silence, with no fragment of a neighboring word.
 
 ## Music library
 

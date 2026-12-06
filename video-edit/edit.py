@@ -443,25 +443,39 @@ def build_ass(plan, sec, tl, W, H, path, vertical):
             ev.append(f"Dialogue: 2,{ass_time(t+0.15)},{ass_time(t+d)},LTTitle,,0,0,0,,{fade}{lt['title']}")
     if sec.get("captions"):
         tr = load(Path(path).parent / "transcript.json", {"words": []})
-        max_words = 3 if vertical else 7
-        chunk = []
+        # Phrase-length captions (up to two short lines on vertical) that stay up through brief pauses,
+        # so they don't flicker card to card. Override per section with caption_words / caption_chars.
+        max_words = sec.get("caption_words", 8 if vertical else 7)
+        max_chars = sec.get("caption_chars", 30 if vertical else 40)
+        line_chars = 16
+        caps, chunk = [], []
+        def two_lines(text):
+            if not vertical or len(text) <= line_chars: return text
+            ws = text.split(" ")
+            best = min(range(1, len(ws)), key=lambda i: abs(len(" ".join(ws[:i])) - len(" ".join(ws[i:]))))
+            return " ".join(ws[:best]) + r"\N" + " ".join(ws[best:])
         def flush():
             if not chunk: return
             s, e = tl.out(chunk[0]["s"]), tl.out(chunk[-1]["e"])
             if s is not None and e is not None and e > s:
                 text = " ".join(w["w"] for w in chunk)
-                if vertical: text = text.upper()
-                ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e + 0.05)},Cap,,0,0,0,,{text}")
+                caps.append([s, e + 0.05, two_lines(text.upper() if vertical else text)])
             chunk.clear()
         for w in tr["words"]:
             if tl.out(w["s"]) is None or tl.out(w["e"]) is None:
                 flush(); continue
-            if chunk and (w["s"] - chunk[-1]["e"] > 0.6 or len(chunk) >= max_words
-                          or len(" ".join(x["w"] for x in chunk)) > (18 if vertical else 40)):
+            nxt = " ".join(x["w"] for x in chunk + [w])
+            # a sentence's last word stays with its line rather than showing up alone
+            tail_ok = re.search(r"[.?!]$", w["w"]) and len(nxt) <= max_chars + 8 and len(chunk) <= max_words
+            if chunk and (w["s"] - chunk[-1]["e"] > 0.6
+                          or (not tail_ok and (len(chunk) >= max_words or len(nxt) > max_chars))):
                 flush()
             chunk.append(w)
-            if re.search(r"[.?!,]$", w["w"]): flush()
+            if re.search(r"[.?!]$", w["w"]) or (re.search(r",$", w["w"]) and len(chunk) >= 2): flush()
         flush()
+        for i in range(len(caps) - 1):  # hold through short pauses; never overlap the next caption
+            if caps[i + 1][0] - caps[i][1] < 0.8: caps[i][1] = caps[i + 1][0]
+        ev += [f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{t}" for s, e, t in caps]
     if not ev: return None
     Path(path).write_text(
         "[Script Info]\nScriptType: v4.00+\nWrapStyle: 0\nScaledBorderAndShadow: yes\n"
@@ -527,6 +541,11 @@ def cmd_render(project, short=False, preview=False, name=None):
         card(tmp / "intro.mov", W, H, fps, d, enc); clips.append(tmp / "intro.mov"); lead = d
     master = plan["master"]
     mfile = angle_file(work, plan, master)
+    # optional cleaned voice track on the master clock (e.g. work/voice_clean.wav); video still comes from the angles
+    if plan.get("voice_file"):
+        vf_path = Path(plan["voice_file"]); vf_path = vf_path if vf_path.is_absolute() else work / vf_path
+        if not vf_path.exists(): sys.exit(f"voice_file missing: {vf_path}")
+        mfile = vf_path
     look = plan.get("look")
     segs = sec["segments"]
     for i, s in enumerate(segs):
