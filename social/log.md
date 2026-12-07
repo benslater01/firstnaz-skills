@@ -16,3 +16,6 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 
 ## Posts
 - 2026-12-04 12:15 PM: Nov 29 Sunday carousel (3 photos: worship with crowd, lobby laugh, singer with nativity backdrop). "Christmas is starting to show up on Sunday mornings." Facebook post 102035151530396_1213897854499481 (firstnaz.net link). Instagram https://www.instagram.com/p/DgiOCHDoYPZ/ (link in bio).
+
+## Lessons
+- 2026-12-07: Real photo carousels do well on Facebook (Nov 29 carousel: 1,037 views, 119 clicks, best of the 2 weeks) but poorly on Instagram (218 reach vs 669 for Reels). On Instagram, lean on Reels for reach and treat photo posts as for people who already follow us.
