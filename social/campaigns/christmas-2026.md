@@ -17,7 +17,7 @@ If it's been a while since you've been to church, Christmas Eve is a really good
 (Times and length from Planning Center: "Christmas Eve Candlelight Service" 4:00 to 5:00 PM and 6:00 to 7:00 PM.)
 
 ## Schedule
-- Thu, Dec 17, 12:15 PM Eastern (moved from Dec 9 by Ben to be closer to Christmas Eve): carousel on Facebook (scheduled, post 102035151530396_1217066997515900) and Instagram (send_later publishes at that time).
+- Thu, Dec 17, 12:15 PM Eastern (moved from Dec 9 by Ben to be closer to Christmas Eve): Facebook gets a single 4:5 version of the graphic (Ben made it Dec 7 because Facebook shows multi-photo posts as a grid; scheduled, post 102035151530396_1217548800801053); the 4-slide carousel goes on Instagram and Instagram (send_later publishes at that time).
 - Dec 22 or 23: share to Stories, with a "see you Thursday" line.
 - Christmas Experience (Dec 13, 6 PM) and Night of Worship (Dec 20, 6 PM) get their own simpler posts.
 
