@@ -19,3 +19,4 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 
 ## Lessons
 - 2026-12-07: Real photo carousels do well on Facebook (Nov 29 carousel: 1,037 views, 119 clicks, best of the 2 weeks) but poorly on Instagram (218 reach vs 669 for Reels). On Instagram, lean on Reels for reach and treat photo posts as for people who already follow us.
+- 2026-12-08: Sermon short "Blamed everyone else? You can't self-help your way out of this one" (58 s, posted Dec 7 ~4:20 PM). After ~1 day: Facebook 445 plays, 6 shares, 43 clicks, avg watch 12 s (about 21%). Instagram 480 reach, 617 views, 2 shares, avg watch 6.6 s (about 11%). The hook earns shares but most people leave in the first 10 seconds: cut sermon shorts to 25 to 40 s and land the main line in the first 3 s.
