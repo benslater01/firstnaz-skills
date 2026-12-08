@@ -6,8 +6,9 @@ resizes. It never generates, retouches, adds, or removes anything in a photo.
       Numbered contact sheet (4 across) so you can look at a whole Sunday in one image.
 
   python3 photos.py split <wide.jpg> <out-prefix> [slides]
-      Cut one wide design (e.g. a 5400x1350 seamless carousel made in Canva or Sunday Social)
-      into equal 1080x1350 slides: <out-prefix>-1.jpg ... (default 5 slides).
+      Cut one wide design (a seamless carousel made in Canva or Sunday Social: 5400x1350 for
+      five 4:5 slides, or 4320x1080 for four square slides; height is detected)
+      into equal slides: <out-prefix>-1.jpg ... (default 5 slides).
 
   python3 photos.py crop <photo> <out.jpg> <format> [focusX focusY]
       format: feed (1080x1350, 4:5), square (1080x1080), story (1080x1920, 9:16),
@@ -60,10 +61,13 @@ def crop(src, out, fmt, fx=0.5, fy=0.4):
 
 def split(src, prefix, n=5):
     im = load(src)
-    im = im.resize((1080 * n, 1350), Image.LANCZOS) if im.size != (1080 * n, 1350) else im
+    # Slide height follows the design: 4:5 (1350) or square (1080), whichever is closer.
+    ratio = im.height * n / im.width
+    h = 1080 if abs(ratio - 1) < abs(ratio - 1.25) else 1350
+    im = im.resize((1080 * n, h), Image.LANCZOS) if im.size != (1080 * n, h) else im
     for i in range(n):
         out = f"{prefix}-{i + 1}.jpg"
-        im.crop((i * 1080, 0, (i + 1) * 1080, 1350)).save(out, "JPEG", quality=92, optimize=True)
+        im.crop((i * 1080, 0, (i + 1) * 1080, h)).save(out, "JPEG", quality=92, optimize=True)
         print(out)
 
 

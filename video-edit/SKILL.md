@@ -95,7 +95,7 @@ Turns Sunday's sermon into vertical Reels/Shorts. One angle (the livestream came
 1. Find the sermon on youtube.com/@FirstNazMV: the newest video that does NOT start with "FirstNaz Online" is the sermon-only upload (usually Monday). If it isn't up yet, use the livestream and pass START END to download just the sermon.
 2. `./edit youtube <url> sermon-<YYYY-MM-DD>` (or `... <url> sermon-<date> 0:32:10 1:05:00`). Downloads to `raw/youtube.mp4` and starts `plan.json` with angle A, `"voice": "raw"` (the board mix is already clean).
 3. `./edit transcribe sermon-<date>`, then read `work/transcript.txt`.
-4. Pick moments that work for someone who doesn't go to church: a real struggle named plainly, a line worth repeating, a short story, a funny moment. Each 30 to 60 seconds, a hook in the first 3 seconds, one idea, a natural ending. Skip inside jokes, church announcements, and anything that needs the rest of the sermon to make sense.
+4. Pick moments that work for someone who doesn't go to church: a real struggle named plainly, a line worth repeating, a short story, a funny moment. Each 25 to 40 seconds (a 58 s clip lost most viewers by 10 s), opening on the strongest line in the first 3 seconds with no setup, one idea, a natural ending. Skip inside jokes, church announcements, and anything that needs the rest of the sermon to make sense.
 5. `./edit stills sermon-<date> <times>` and set `crop_x` per segment so the pastor stays centered in 9:16 (he moves; check each moment).
 6. Write each as `plan["shorts"]["<slug>"]` (same shape as `short`: `captions: true`, `outro: false`, segments; music usually off for sermon clips). `./edit check`, then `./edit render sermon-<date> --short <slug> --preview` for each and show Ben. Final: `--short <slug>` writes `out/short-<slug>.mp4`.
 7. Fix misheard names and church words in `work/transcript.json` before the final render (captions come from it).
@@ -104,6 +104,7 @@ Turns Sunday's sermon into vertical Reels/Shorts. One angle (the livestream came
 
 Only after Ben approves the final video and its captions. `post.py` (run as `./edit post ...`) dry-runs unless `--yes`.
 - `./edit post check`: confirms the Meta and YouTube logins (posts nothing). Run it first if anything fails.
+- `./edit post analytics [--days 28]`: read-only YouTube Studio numbers (views, watch time, subscribers, Shorts vs videos vs livestreams, subscribers vs not, traffic sources, top 15 videos). Data runs about 2 days behind. Needs the YouTube Analytics API enabled in the Google Cloud project and one fresh `youtube-login` to add the permission.
 - **Reel** (Facebook + Instagram): `./edit post reel <project> <slug> --caption-file <f> [--when <ISO>] --yes`. Facebook can be scheduled; Instagram can't, so with `--when` it does Facebook only. Come back at the time (send_later) and run `--ig-only --yes`.
 - **YouTube Short**: `./edit post short <project> <slug> --title "..." --description-file <f> [--when <ISO>] --yes`. Every Reel also goes up as a Short.
 - If YouTube keeps an upload private, the Google project hasn't passed YouTube's API audit yet: tell Ben to switch it to Public in the YouTube Studio app.

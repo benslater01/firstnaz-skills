@@ -8,6 +8,10 @@ Run through the `edit` wrapper:
       Meta can't schedule Instagram, so with --when it does Facebook only; run --ig-only at the time).
   ./edit post short PROJECT SLUG --title "..." --description-file F [--when ISO] [--yes]
       YouTube Short (public now, or scheduled with --when).
+  ./edit post analytics [--days 28]
+      Read-only YouTube Studio numbers: views, watch time, subscribers, Shorts vs videos vs
+      livestreams, subscribers vs not, traffic sources, top videos. Needs the YouTube Analytics
+      API enabled in the Google Cloud project and a fresh youtube-login (adds the permission).
 
 The video is PROJECT/out/short-SLUG.mp4. Nothing is sent without --yes (it prints what it
 would do). Only post what Ben approved.
@@ -27,7 +31,8 @@ from pathlib import Path
 GV = "v24.0"
 GRAPH = f"https://graph.facebook.com/{GV}"
 KC_META, KC_YT = "firstnaz-meta-token", "firstnaz-youtube"
-YT_SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+YT_SCOPES = ("https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly "
+             "https://www.googleapis.com/auth/yt-analytics.readonly")
 
 
 # ---------- helpers ----------
@@ -212,6 +217,62 @@ def yt_short(path, title, desc, when):
               "    YouTube's API audit. Ben can switch it to Public in the YouTube Studio app (one tap) until then.")
 
 
+def yt_analytics(days):
+    """Read-only YouTube Studio numbers for the last N days (YouTube's data runs ~2 days behind)."""
+    tok = yt_token()
+    end = datetime.now(timezone.utc).date()
+    start = end.fromordinal(end.toordinal() - days)
+
+    def report(metrics, dims=None, sort=None, maxr=None):
+        q = {"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "metrics": metrics}
+        if dims:
+            q["dimensions"] = dims
+        if sort:
+            q["sort"] = sort
+        if maxr:
+            q["maxResults"] = maxr
+        try:
+            _, r = http("GET", "https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(q),
+                        headers={"Authorization": f"Bearer {tok}"})
+        except SystemExit as e:
+            if "403" in str(e) or "insufficient" in str(e).lower():
+                sys.exit("YouTube Analytics isn't allowed yet. In Google Cloud, enable \"YouTube Analytics API\" for this\n"
+                         "project, then run ./edit post youtube-login <client_secret.json> again to add the analytics permission.")
+            raise
+        cols = [c["name"] for c in r.get("columnHeaders", [])]
+        return [dict(zip(cols, row)) for row in r.get("rows", [])]
+
+    def mmss(s):
+        s = int(s or 0)
+        return f"{s // 60}:{s % 60:02d}"
+
+    print(f"YouTube Studio, {start} to {end} ({days} days; the last ~2 days may be incomplete)\n")
+    t = report("views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost")
+    if t:
+        t = t[0]
+        print(f"Channel: {t['views']} views | {t['estimatedMinutesWatched']} minutes watched | avg view {mmss(t['averageViewDuration'])}"
+              f" | subscribers +{t['subscribersGained']} / -{t['subscribersLost']}\n")
+    print("By type (views | avg view | subscribers gained):")
+    for r in report("views,averageViewDuration,subscribersGained", "creatorContentType", "-views"):
+        print(f"  {r['creatorContentType']:<20} {r['views']:>7} | {mmss(r['averageViewDuration'])} | +{r['subscribersGained']}")
+    print("\nSubscribers vs not (views):")
+    for r in report("views", "subscribedStatus"):
+        print(f"  {r['subscribedStatus']:<20} {r['views']:>7}")
+    print("\nWhere views come from:")
+    for r in report("views", "insightTrafficSourceType", "-views"):
+        print(f"  {r['insightTrafficSourceType']:<20} {r['views']:>7}")
+    top = report("views,averageViewDuration,averageViewPercentage,subscribersGained", "video", "-views", 15)
+    titles = {}
+    if top:
+        ids = ",".join(r["video"] for r in top)
+        _, v = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={ids}", headers={"Authorization": f"Bearer {tok}"})
+        titles = {i["id"]: (i["snippet"]["title"], i["snippet"]["publishedAt"][:10]) for i in v.get("items", [])}
+    print("\nTop videos (views | avg view | % watched | subs gained):")
+    for r in top:
+        title, pub = titles.get(r["video"], (r["video"], ""))
+        print(f"  {pub} {title[:55]:<55} {r['views']:>6} | {mmss(r['averageViewDuration'])} | {r['averageViewPercentage']:.0f}% | +{r['subscribersGained']}")
+
+
 # ---------- CLI ----------
 def main(args, root):
     if not args or args[0] in ("-h", "--help"):
@@ -221,6 +282,8 @@ def main(args, root):
         pg = meta_page()
         print(f"Meta: Page {pg['name']}, Instagram @{(pg.get('instagram_business_account') or {}).get('username', 'not linked')}")
         yt_check()
+    elif cmd == "analytics":
+        yt_analytics(int(opt(args, "--days") or 28))
     elif cmd == "youtube-login":
         yt_login(args[1] if len(args) > 1 else sys.exit("youtube-login needs the client_secret.json path"))
     elif cmd in ("reel", "short"):

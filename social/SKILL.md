@@ -86,6 +86,8 @@ The goal is reaching people in Knox County who don't go to church, and giving th
    - If a publish fails, stop, tell Ben exactly what failed, and never retry more than once.
 
 ## Every Reel is also a YouTube Short
+**What keeps people watching** (Dec 7 sermon short: 58 s, average watch 6.6 s on Instagram and 12 s on Facebook): keep Reels and shorts to 25 to 40 seconds, open on the strongest line in the first 3 seconds (no setup), and put that line on screen as text in the first 2 seconds for people watching muted. After posting, confirm the YouTube Short is public on the channel's Shorts tab.
+
 Any vertical video that goes out as a Reel also goes to YouTube as a Short, the same week. For each one write: the Reel caption (Facebook and Instagram), a YouTube title (under 70 characters, the hook in plain words, no clickbait), and a 1 to 2 sentence YouTube description ending with firstnaz.net. If music with a CC BY credit was used, put the credit line in the YouTube description. Count a Reel plus its Short as one post toward the 2 to 3 a week.
 
 ## Caption rules
@@ -94,6 +96,7 @@ Any vertical video that goes out as a Reel also goes to YouTube as a Short, the 
 - One next step at most: a time, a link, or a question. Never two asks.
 - Banned: "We are so excited," "What. A. Sunday.," "don't miss out," "fellowship," "opportunity," strings of one-word sentences, and church-speak an outsider wouldn't use.
 - Emoji: 0 to 2. Hashtags: 0 to 3, local only (#MountVernonOhio, #KnoxCounty).
+- Reels and shorts (learned Dec 2026, see `log.md`): the first caption line repeats the video's hook as a question or plain statement people recognize in themselves ("Blamed everyone else?" earned 6 Facebook shares). Never use general faith hashtags (#Faith, #Jesus, series names); they reach people already in church. Use local tags or none.
 - Links: Facebook takes a link in the post; Instagram says "link in bio." Use firstnaz.net pages or Church Center forms.
 - Service times and event details come only from Planning Center or the website. Never invent a detail; flag it.
 

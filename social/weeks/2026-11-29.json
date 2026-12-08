@@ -1,0 +1,24 @@
+{
+  "sunday": "2026-11-29",
+  "posts": [
+    {
+      "id": "A",
+      "day": "Fri Dec 4, 12:15 PM",
+      "type": "carousel",
+      "platforms": [
+        "facebook",
+        "instagram"
+      ],
+      "published": {
+        "facebook": "102035151530396_1213897854499481",
+        "instagram": "https://www.instagram.com/p/DgiOCHDoYPZ/"
+      }
+    }
+  ],
+  "status": "approved",
+  "results": {
+    "summary": "Facebook: 1,037 views, 119 clicks, 2 shares, 19 reactions in 3 days, the most-viewed and most-clicked Facebook post of the last 2 weeks. Instagram: 218 reach, 45 likes, 0 shares, the weakest Instagram post of the last 2 weeks.",
+    "best": "Facebook clicks (119). People tapped through the photos.",
+    "worst": "Instagram reach. Photo carousels reach far fewer people there than Reels (Reels reached 669 the same 2 weeks)."
+  }
+}

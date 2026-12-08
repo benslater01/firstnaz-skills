@@ -1,0 +1,23 @@
+{
+  "sunday": "2026-12-06",
+  "prep": {"sentAt": null},
+  "posts": [
+    {"id": "A", "day": "Tue Dec 8, 12:15 PM", "platforms": ["facebook", "instagram"], "type": "carousel",
+     "media": ["firstnaz-9.jpg (square, focus 0.5 0.5)", "firstnaz-10.jpg (square, 0.52 0.5)", "firstnaz-8.jpg (square, 0.56 0.5)"],
+     "draftFiles": ["D-1.jpg", "D-2.jpg", "D-3.jpg"], "graphicIdea": null,
+     "caption": "Sunday we got to pray over this little one with his mom and dad. A child dedication is a promise: parents commit to raising their kids to know God's love, and the rest of us promise to help. It takes a whole church family.\n\nIf you're raising little ones and want people in your corner, we'd love to meet you. Plan a visit at the link in bio.",
+     "link": "firstnaz.net (Facebook)", "flags": ["No names. Ben is checking with the family; post only after his final okay."], "when": "2026-12-08T12:15-05:00", "published": {}},
+    {"id": "B", "day": "Wed Dec 9, 12:15 PM", "platforms": ["facebook", "instagram", "youtube"], "type": "reel",
+     "media": ["Ben's unwrap video: two hands unwrapping the Christmas Experience flyer (not filmed yet)"], "draftFiles": [],
+     "caption": "Something fun is coming Sunday night. 🎁\n\nChristmas Experience: music, games, homemade cookies and hot cocoa. Sunday, Dec 13 from 6 to 7 PM at 807 Coshocton Ave. Bring the whole family.\n\nDetails at the link in bio.",
+     "link": "https://firstchurchmv.churchcenter.com/calendar/event/235359084",
+     "flags": ["Caption approved Dec 7. Video due on Ben's Mac by Tue night; preview before posting.", "Posts from the Mac with video-edit/post.py."], "when": "2026-12-09T12:15-05:00", "published": {}},
+    {"id": "C", "day": "Fri Dec 11, 12:15 PM", "platforms": ["facebook", "instagram", "youtube"], "type": "short",
+     "media": ["Sermon short from Dec 6, Christmas at the Movies (cut on the Mac once the sermon is on YouTube)"], "draftFiles": [],
+     "caption": "", "link": "", "flags": ["Second Reel this week; Ben can choose YouTube-only."], "when": "2026-12-11T12:15-05:00", "published": {}}
+  ],
+  "status": "drafted",
+  "draftedAt": "2026-12-07",
+  "approvedAt": null,
+  "results": {}
+}
