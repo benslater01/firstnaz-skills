@@ -1,0 +1,107 @@
+{
+  "sunday": "2026-12-13",
+  "status": "proposed",
+  "proposalSentAt": "2026-12-08T19:50:49Z",
+  "host": "Jim Copenhaver",
+  "options": [
+    {
+      "id": "A",
+      "title": "Christmas Experience tonight",
+      "when": "Tonight, Sunday, December 13, 6 PM, Family Life Center",
+      "source": "Church newsletter (Dec 4), Planning Center calendar, Weekly Guide, Christmas Experience slide",
+      "why": "It happens this Sunday, and it's the easiest same-day invite of the season. Last week was the heads-up; this is the reminder.",
+      "bullets": [
+        "If you've been hoping for one evening this month where your family can slow down and actually enjoy the season together, the Christmas Experience is tonight.",
+        "It starts at 6 PM in the Family Life Center, with music, treats, and drinks, and it's built for families and friends to enjoy together.",
+        "If there's a neighbor or friend you've been meaning to invite to something, send them a text this afternoon and ask them to come with you tonight."
+      ],
+      "flags": [
+        "The newsletter says cookie donations can be dropped off Sunday morning, Dec 13. I left that out to keep one ask. If you still need cookies, say so and I'll add a line."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Turn the Tide: gifts due today",
+      "when": "Today, Sunday, December 13 (gift deadline)",
+      "source": "Church newsletter (Dec 4), Weekly Guide",
+      "why": "Today is the deadline, and it's Knox County impact. A quick reminder catches the people who still have a gift sitting in the car.",
+      "bullets": [
+        "If you picked up a gift tag from the Turn the Tide tree over the last couple of weeks, today is the day to bring that gift back.",
+        "Every one of those gifts goes to a child right here in our community through Interchurch, so what you picked out is a big part of making Christmas special for them this year.",
+        "Just drop it off at the tree in the lobby on your way out today, and thank you for being so generous."
+      ],
+      "flags": [
+        "No source says what happens to a gift that comes in late. If there's a backup plan (office drop-off this week), tell me and I'll add it.",
+        "The newsletter still mentions grocery bags for local students but never says where they are or when they're due. Left out."
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Next Step U: SHAPEd for Ministry today",
+      "when": "Today, Sunday, December 13, right after the 10:00 service",
+      "source": "Connections calendar, Weekly Guide, church newsletter (Dec 4)",
+      "why": "The class happens this Sunday. It was cut from the 12.6 final for the 4-total cap, so it hasn't been announced from the stage yet.",
+      "bullets": [
+        "A lot of people want to serve somewhere but honestly aren't sure where they'd fit, and that's exactly what SHAPEd for Ministry is for.",
+        "It's a short Next Step U class that helps you see how God has wired you, so you can find a place to make a difference that fits who you are.",
+        "It meets today right after the 10:00 service, and if you'd like to come, let us know on the Next Steps form using the QR code in front of you."
+      ],
+      "flags": [
+        "No room is listed in any source. Add one if you want it said.",
+        "No source says how people sign up for this class. I used the Next Steps form like the baptism ask. Change it if there's a different way."
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Christmas Eve: Carols by Candlelight",
+      "when": "Thursday, December 24, 4:00 and 6:00 PM, sanctuary",
+      "source": "Church newsletter (Dec 4), Planning Center calendar, Weekly Guide (invite cards in the lobby), Christmas Eve slide",
+      "why": "Church-wide and the biggest invite night of the year, 11 days out. It also fits Dec 20, so it's fine to hold for next week.",
+      "bullets": [
+        "If there's someone in your life who wouldn't come to church on a normal Sunday but might on Christmas Eve, now's a good time to start thinking about them.",
+        "Our Carols by Candlelight services are Thursday, December 24, at 4:00 and 6:00 PM in the sanctuary, where we'll sing carols and celebrate the birth of Jesus by candlelight.",
+        "Grab an invite card from the lobby on your way out today and hand it to that person this week."
+      ],
+      "flags": []
+    },
+    {
+      "id": "E",
+      "title": "Night of Worship in Lexington",
+      "when": "Next Sunday, December 20, 6:00 PM, FirstNaz Lexington (154 Clever Lane, Lexington)",
+      "source": "Church newsletter (Dec 4), Planning Center calendar, Weekly Guide, Jim's Dec 4 planning email",
+      "why": "Church-wide evening one week out, with baptisms, and it's a big moment for the Lexington campus.",
+      "bullets": [
+        "Next Sunday evening is a chance to celebrate what God is starting in Lexington, together with the church family that's gathering there.",
+        "The Night of Worship is Sunday, December 20, at 6:00 PM at FirstNaz Lexington on Clever Lane, with worship, baptisms, and a candlelight service.",
+        "Put it on your calendar now, and plan to bring your family up for the evening."
+      ],
+      "flags": [
+        "Is this one meant for the whole Mount Vernon congregation, or mainly the Lexington launch crowd? I wrote it as an invite to everyone. Jim is your host this week, so he'd be a natural voice for it."
+      ]
+    }
+  ],
+  "skipped": [
+    "Baptisms (today, both services): they happen in the service itself, so there's no ask left to make.",
+    "Two services (8:30 and 10:00): today is the first Sunday, and everyone in the room has already found a service. Weekly Guide and newsletter carry it.",
+    "Salvation Army Red Kettle bell ringers (Kroger, Thu Dec 17, sign up at the Connection Center): a fair serve ask, but it would be a sixth option. Bulletin or slides.",
+    "Women's Ministry Christmas Party (Thu Dec 10) and Prime Time dinner (Dec 6): one group, and Prime Time is already past.",
+    "Contribution envelopes, Update Your Info, Church Center app (newsletter): logistics.",
+    "Hymn Sing (Dec 27): smaller group. Pray First (Jan 6) and Volunteer Summit (Jan 21): too far out.",
+    "FirstNaz Online Shop slide: merch, better on the pre-service loop.",
+    "No announcement requests in your inbox in the last 2 weeks, and nothing new from Joe or Mark for Sunday."
+  ],
+  "notes": [
+    "Jim Copenhaver is Service Host on the Dec 13 Weekend Services plan. His email is on the staff page, so I saved it to announcement-hosts.json in your Weekly Guide folder and he'll get the final Friday with Joe and Mark.",
+    "My top two are A and B because both happen today. If you want a third, I'd add C, since SHAPEd got cut last week. D (Christmas Eve) works just as well on Dec 20.",
+    "Planning Center's calendar still shows the 11:30 AM Sunday Worship on Dec 13 through Jan 10. You may want those removed so Church Center matches."
+  ],
+  "picked": [],
+  "final": [],
+  "sentAt": null,
+  "sentTo": [],
+  "recommended": [
+    "A",
+    "B"
+  ],
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B9CC90D07-251D-4E53-9186-5DA0BCE4E37D%7D&file=2026-12-13%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+}
