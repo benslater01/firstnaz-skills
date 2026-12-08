@@ -47,7 +47,7 @@ Public pages only show part of the picture. The highest-value access, in order:
 2. **Google Business Profile**: views, direction requests, calls, reviews, search terms. This is where most first-time visitors start.
 3. **Google Analytics (GA4)**: landing pages, traffic sources, and whether people reach Plan a Visit. Ben has chosen not to connect it; use it only if he shares an export.
 4. **Meta**: connected through `meta.py`. If the token stops working, ask Ben to regenerate the System User token.
-5. **YouTube Studio**: traffic sources, % of views from non-subscribers, watch time, Shorts vs long-form.
+5. **YouTube Studio**: traffic sources, % of views from non-subscribers, watch time, Shorts vs long-form. On Ben's Mac (session in his FirstNaz Video folder), `./edit post analytics --days 90` pulls these live; from the cloud, ask him to run it and paste the output.
 6. **The Church Co admin**: to confirm what's editable (meta descriptions, share images, page settings).
 An export (CSV or screenshot) dropped in the session works fine. Analyze it in scratch, summarize in the audit, and don't commit the raw file.
 

@@ -104,6 +104,7 @@ Turns Sunday's sermon into vertical Reels/Shorts. One angle (the livestream came
 
 Only after Ben approves the final video and its captions. `post.py` (run as `./edit post ...`) dry-runs unless `--yes`.
 - `./edit post check`: confirms the Meta and YouTube logins (posts nothing). Run it first if anything fails.
+- `./edit post analytics [--days 28]`: read-only YouTube Studio numbers (views, watch time, subscribers, Shorts vs videos vs livestreams, subscribers vs not, traffic sources, top 15 videos). Data runs about 2 days behind. Needs the YouTube Analytics API enabled in the Google Cloud project and one fresh `youtube-login` to add the permission.
 - **Reel** (Facebook + Instagram): `./edit post reel <project> <slug> --caption-file <f> [--when <ISO>] --yes`. Facebook can be scheduled; Instagram can't, so with `--when` it does Facebook only. Come back at the time (send_later) and run `--ig-only --yes`.
 - **YouTube Short**: `./edit post short <project> <slug> --title "..." --description-file <f> [--when <ISO>] --yes`. Every Reel also goes up as a Short.
 - If YouTube keeps an upload private, the Google project hasn't passed YouTube's API audit yet: tell Ben to switch it to Public in the YouTube Studio app.
