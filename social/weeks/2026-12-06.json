@@ -40,9 +40,9 @@
       ],
       "type": "carousel",
       "media": [
-        "firstnaz-1.jpg (feed, 0.5 0.45)",
-        "firstnaz-4.jpg (feed, 0.47 0.5)",
         "firstnaz-14.jpg (feed, 0.42 0.5)",
+        "firstnaz-4.jpg (feed, 0.47 0.5)",
+        "firstnaz-1.jpg (feed, 0.5 0.45)",
         "firstnaz-6.jpg (feed, 0.45 0.5)"
       ],
       "draftFiles": [
@@ -56,11 +56,12 @@
       "link": "firstnaz.net (Facebook)",
       "flags": [
         "General recap drafted Dec 9 while the dedication post waits on the family. No dedication photos.",
-        "Approved Dec 9."
+        "Approved Dec 9.",
+        "Dec 9: Ben swapped slides 1 and 3 (pastor first); FB post re-scheduled."
       ],
       "when": "2026-12-10T12:15-05:00",
       "published": {
-        "facebook": "102035151530396_1219861173903149 (scheduled 2026-12-10 12:15)",
+        "facebook": "102035151530396_1219920347230565 (scheduled 2026-12-10 12:15)",
         "instagram": "send_later trig_01SD1nuQbe1jYAqQyVu6Af6s at 12:15"
       }
     },
