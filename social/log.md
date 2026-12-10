@@ -16,6 +16,7 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 
 ## Posts
 - 2026-12-04 12:15 PM: Nov 29 Sunday carousel (3 photos: worship with crowd, lobby laugh, singer with nativity backdrop). "Christmas is starting to show up on Sunday mornings." Facebook post 102035151530396_1213897854499481 (firstnaz.net link). Instagram https://www.instagram.com/p/DgiOCHDoYPZ/ (link in bio).
+- 2026-12-10 12:15 PM: Dec 6 general recap carousel (4 photos: pastor mid-message, worship leader, lobby conversation, singer). "God didn't come to make your life a little better. He came to give you a new one." HASHTAG TEST: 8 tags incl. broad faith tags (#Church #Jesus #Faith #Christmas #ChristmasMovies #Advent) plus local. Compare Instagram non-follower reach vs Nov 29 carousel (218 reach, no faith tags). Facebook post 102035151530396_1219922533897013. Instagram https://www.instagram.com/p/Dgxq0OzoWFS/
 
 ## Lessons
 - 2026-12-07: Real photo carousels do well on Facebook (Nov 29 carousel: 1,037 views, 119 clicks, best of the 2 weeks) but poorly on Instagram (218 reach vs 669 for Reels). On Instagram, lean on Reels for reach and treat photo posts as for people who already follow us.
