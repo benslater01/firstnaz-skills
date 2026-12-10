@@ -1,6 +1,6 @@
 {
   "status": "proofed",
-  "proofSentAt": "2026-12-09T20:49:05Z",
+  "proofSentAt": "2026-12-10T18:48:30Z",
   "sendDate": "2026-12-11",
   "subject": "FirstNaz Weekly Guide",
   "greeting": "Hi team,",
@@ -45,7 +45,7 @@
       "date": "2026-12-13",
       "label": "December 13",
       "title": "Christmas Experience",
-      "detail": "(6p in the Family Life Center)"
+      "detail": "(6p in the Sanctuary)"
     },
     {
       "date": "2026-12-20",
@@ -68,11 +68,6 @@
       "link": null,
       "until": "2026-12-24",
       "images": [
-        {
-          "src": "christmas-experience-2026.jpg",
-          "alt": "Christmas Experience, December 13, 6 PM, Family Life Center",
-          "until": "2026-12-13"
-        },
         {
           "src": "christmas-eve-2026.jpg",
           "alt": "Christmas Eve Services, December 24, 4:00 and 6:00 PM",
