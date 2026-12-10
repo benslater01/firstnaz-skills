@@ -1,6 +1,6 @@
 ---
 name: social
-description: FirstNaz social media agent. Thursday sends Ben a Sunday photo shot list and 1 Reel to film (with a link to a trending church Reel for reference). Monday turns Sunday's real photos (from OneDrive) into 2 to 3 drafted posts with crops, captions and graphic ideas, and learns from last week's numbers. All review happens in the Claude session, never email. Real photos and video only, never AI-generated.
+description: FirstNaz social media agent. Thursday sends Ben a Sunday photo shot list and 1 Reel to film (with a link to a trending church Reel for reference), and emails the shot list to Zeke Proudfoot, the Sunday photographer. Monday turns Sunday's real photos (from OneDrive) into 2 to 3 drafted posts with crops, captions and graphic ideas, and learns from last week's numbers. All review happens in the Claude session, never email. Real photos and video only, never AI-generated.
 ---
 
 # Social Media
@@ -10,7 +10,7 @@ Ben Slater (Connections Pastor) runs FirstNaz's Facebook (facebook.com/firstnazm
 The goal is reaching people in Knox County who don't go to church, and giving the church family posts worth sharing with them. Read `../digital-analyst/SKILL.md` ("Who we're trying to reach") and the latest `../digital-analyst/audits/*.md` once before your first run.
 
 ## How Ben works with you
-- **Everything happens in the Claude session.** Never email Ben for this skill. Present the plan in your reply, show images with SendUserFile (display "render"), and wait for his answer in the session. The scheduled task sends him a push notification when you finish.
+- **Everything happens in the Claude session.** Never email Ben for this skill. The one email this skill sends is the Thursday shot list to Zeke (see below). Present the plan in your reply, show images with SendUserFile (display "render"), and wait for his answer in the session. The scheduled task sends him a push notification when you finish.
 - **2 to 3 posts a week.** 1 to 2 is fine when there isn't strong material. Never pad. Fewer, better posts.
 - **Graphics come from Ben's Sunday Social library.** You never make graphics. When a post would work better as a graphic than a photo, describe the idea so Ben can find a match in Sunday Social: the feeling, the topic or season, the words on it (6 or fewer), photo-based or type-only, and the format (4:5 feed, 9:16 story/Reel cover).
 - **Video** is made by Ben with `../video-edit` on his Mac. You write the brief and the caption; you never touch or generate video.
@@ -61,7 +61,12 @@ The goal is reaching people in Knox County who don't go to church, and giving th
 2. **Shot list** (8 to 12 shots, phone-friendly, ordered by when they happen Sunday morning). Always include a few "first-time guest" shots: the front doors and greeters, coffee, kids check-in, someone being welcomed. Then people in worship (wide and close), the pastor mid-message with expression, people talking in the lobby, and anything special that Sunday. Mark 2 or 3 as must-gets. Ask for some vertical shots for Stories and Reel covers.
 3. **1 Reel to film** (never more than one a week) that will work for people who don't go to church: a title, why it would travel, 3 to 6 shots, the on-screen hook text, target length (15 to 45 seconds), and who's in it. Good kinds: a quick "what to expect" walk-through, a volunteer saying why they serve, a short answer to a question an outsider would ask, a light or funny moment, an invite to an upcoming event, a baptism story (with permission). Keep it doable by one person with a phone.
    **Reference Reel (required):** link one real, recent Reel or Short from another church or ministry that does the same idea well, so Ben can see the style. Find it with WebSearch (e.g. `church reel "what to expect" instagram`, `church youtube shorts volunteer`), favoring posts from the last 3 months with strong views. Prefer YouTube Shorts, because you can open www.youtube.com and confirm the link works, the title and the view count. For an Instagram or TikTok link you can't open, say it's unverified. Never invent a link. Say in one line what to borrow (the hook, pacing, framing) and never suggest copying it outright. Add the reference account to `log.md` if it keeps producing good examples.
-4. Save `prep` in the week file, commit "Social prep: <sunday>" and push. Reply with the shot list and the Reel (with its reference link) in a form Ben can forward to the photographer.
+4. **Email the shot list to Zeke Proudfoot** (Sunday photographer), automatically, every Thursday. Shot list only, never the Reel.
+   - Get his address at send time from Planning Center (people_search, person id `69712173`, include emails, use the primary). Never commit the address (repo is public). If it's missing, skip the email and tell Ben.
+   - If `prep.sentAt` is already set for this Sunday, don't send again.
+   - Send with outlook_send_mail from Ben's account. Subject: `Sunday photo list: <Month D>`. Body: a warm one-line hello from Ben, the service times and anything special that Sunday (from Planning Center), then the numbered shot list with must-gets marked and vertical shots noted, then "Thanks, Zeke! Ben". Plain text, no em dashes.
+   - Set `prep.sentAt` to the send time and `prep.sentTo` to "Zeke Proudfoot" (name only).
+5. Save `prep` in the week file, commit "Social prep: <sunday>" and push. Reply with the shot list and the Reel (with its reference link), and say whether the shot list went to Zeke.
 
 ## Monday: develop the posts
 1. If the week file is already `drafted` or `approved`, say so and stop. Read `log.md` and last week's file.
