@@ -61,7 +61,7 @@ Ben's rule: use the church staff page, and if the email isn't there, ask Ben. Do
 3. **Ask Ben** in the proposal `notes`. When he answers, save it to `announcement-hosts.json` (create with sharepoint_upload_file, or update it with sharepoint_update_file) so you never ask twice. Never put host emails in this repo.
 On Friday, if a host's email is still unknown: send to Joe and Mark anyway (with Ben CC'd), and tell Ben in one line that the host wasn't included because you don't have their email.
 6. **Draft doc.** Set `recommended` to your top 2 option ids (usually A and B). Build it with `python3 build.py draft weeks/<sunday>.json <scratchpad>/draft.docx`. Upload it to Ben's OneDrive folder **Sunday Announcements** (drive id in ../weekly-guide/SKILL.md, folder id `01JV6PCJKOXZC5LMZMWFFZVA722LSL4VEP`) as `<sunday> Sunday Announcements DRAFT.docx` (sharepoint_upload_file, contentBase64, conflictBehavior "replace"). Put the returned webUrl in `draftUrl`. The proposal email links it automatically. (Outlook here can't attach files, so it's a link.)
-7. Write the week file with `status: "draft"`, build the email with `python3 build.py proposal weeks/<sunday>.json`, and send it to Bslater@firstnaz.net only with outlook_send_mail (bodyType html). Subject: `Announcements <M.D>: pick your 2`. Set `status: "proposed"` and `proposalSentAt`. Commit "Announcements proposal: <sunday>" and push.
+7. Write the week file with `status: "draft"`, build the email with `python3 build.py proposal weeks/<sunday>.json`, save it to a scratchpad file, and send it to Bslater@firstnaz.net only, per `../email/README.md` (`--to Bslater@firstnaz.net`). Subject: `Announcements <M.D>: pick your 2`. Set `status: "proposed"` and `proposalSentAt`. Commit "Announcements proposal: <sunday>" and push.
 
 ## Friday: build and send the final (about 12:47 PM and 4:47 PM Eastern)
 1. If `status` is "sent" or "held" for the target Sunday, stop quietly.
@@ -75,16 +75,17 @@ On Friday, if a host's email is still unknown: send to Joe and Mark anyway (with
    - If he picked nothing extra ("just New Here"), `final` is empty.
    - Recipients: Joe Proudfoot (jproudfoot@firstnaz.net) and Mark Owen (mowen@firstnaz.net), plus each host in `host`. Re-check the Service Host in Planning Center now (it can change during the week). Get host emails per **Host emails** (saved answers, staff page, or Ben's reply to the proposal; save new answers). Don't commit emails.
    - Build the doc: `python3 build.py docx weeks/<sunday>.json docs/<sunday>.docx`.
-   - Build the email: `python3 build.py final weeks/<sunday>.json`. Send with outlook_send_mail (bodyType html) to those recipients, Ben in CC. Subject: `<M.D> Announcements`.
+   - Build the email: `python3 build.py final weeks/<sunday>.json`. Save it to a scratchpad file and send it per `../email/README.md` to those recipients, with Ben in `--bcc` (the Outbox flow has no CC). Subject: `<M.D> Announcements`.
    - Set `status: "sent"`, `sentAt`, `sentTo` (names only). Commit "Announcements sent: <sunday>" and push (the doc link goes live when it's on main).
-   - Send Ben nothing extra; he's CC'd.
+   - Send Ben nothing extra; he gets a copy by BCC.
 5. **Ben asked a question or wants to see it again** before approving: answer or apply, send a revised proposal (same subject, "v2"), keep `status: "proposed"`, commit, push, stop.
 6. **No reply yet**:
    - 12:47 PM run: one short reminder to Ben: "Reply with your picks by 4:30 and it goes out today. Otherwise I'll leave a draft for you." Don't send twice.
-   - 4:47 PM run: don't send to the team. Build the final using **New Here plus the top-ranked option A only**, make the doc, and create an Outlook **draft** (outlook_create_draft) to the same recipients with Ben in CC. Set `status: "parked"`. Email Ben: it's waiting in his Drafts, edit and hit send. Commit, push.
+   - 4:47 PM run: don't send to the team. Build the final using **New Here plus the top-ranked option A only**, make the doc, and create an Outlook **draft** (outlook_create_draft) to the same recipients with Ben in CC. Leave the signature off the draft (drafts can't hold the logo). Set `status: "parked"`. Email Ben: it's waiting in his Drafts; insert his signature, edit and hit send. Commit, push.
 
 ## If Ben replies later (Saturday)
 No run on Saturday. If Ben wants it sent after a park, he sends the draft himself.
 
 ## Style for emails to Ben
+**Sending email:** every email this skill sends goes through `../email/README.md` (Power Automate Outbox, with Ben's HTML signature added by `../email/outbox.py`). Don't use outlook_send_mail except as that file's fallback.
 Short, friendly, plain. No em dashes. If something is blocked (a connector fails, can't find the plan), tell Ben in one line instead of guessing.
