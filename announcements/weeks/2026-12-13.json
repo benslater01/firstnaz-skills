@@ -1,6 +1,6 @@
 {
   "sunday": "2026-12-13",
-  "status": "proposed",
+  "status": "sent",
   "proposalSentAt": "2026-12-08T19:50:49Z",
   "host": "Jim Copenhaver",
   "options": [
@@ -93,12 +93,37 @@
   "notes": [
     "Jim Copenhaver is Service Host on the Dec 13 Weekend Services plan. His email is on the staff page, so I saved it to announcement-hosts.json in your Weekly Guide folder and he'll get the final Friday with Joe and Mark.",
     "My top two are A and B because both happen today. If you want a third, I'd add C, since SHAPEd got cut last week. D (Christmas Eve) works just as well on Dec 20.",
-    "Planning Center's calendar still shows the 11:30 AM Sunday Worship on Dec 13 through Jan 10. You may want those removed so Church Center matches."
+    "Planning Center's calendar still shows the 11:30 AM Sunday Worship on Dec 13 through Jan 10. You may want those removed so Church Center matches.",
+    "Ben replied 'A, C, E' (Dec 8). Picks are capped at 2 from the options, so E (Night of Worship) was dropped; it fits Dec 20. Christmas Experience location changed to the sanctuary per Ben's Dec 9 email."
   ],
-  "picked": [],
-  "final": [],
-  "sentAt": null,
-  "sentTo": [],
+  "picked": [
+    "A",
+    "C"
+  ],
+  "final": [
+    {
+      "title": "Christmas Experience tonight",
+      "bullets": [
+        "If you've been hoping for one evening this month where your family can slow down and actually enjoy the season together, the Christmas Experience is tonight.",
+        "It starts at 6 PM in the sanctuary, with music, treats, and drinks, and it's built for families and friends to enjoy together.",
+        "If there's a neighbor or friend you've been meaning to invite to something, send them a text this afternoon and ask them to come with you tonight."
+      ]
+    },
+    {
+      "title": "Next Step U: SHAPEd for Ministry today",
+      "bullets": [
+        "A lot of people want to serve somewhere but honestly aren't sure where they'd fit, and that's exactly what SHAPEd for Ministry is for.",
+        "It's a short Next Step U class that helps you see how God has wired you, so you can find a place to make a difference that fits who you are.",
+        "It meets today right after the 10:00 service, and if you'd like to come, let us know on the Next Steps form using the QR code in front of you."
+      ]
+    }
+  ],
+  "sentAt": "2026-12-11T17:48:22Z",
+  "sentTo": [
+    "Joe Proudfoot",
+    "Mark Owen",
+    "Jim Copenhaver"
+  ],
   "recommended": [
     "A",
     "B"
