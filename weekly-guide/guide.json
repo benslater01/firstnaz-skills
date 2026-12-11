@@ -1,5 +1,5 @@
 {
-  "status": "proofed",
+  "status": "sent",
   "proofSentAt": "2026-12-10T18:48:30Z",
   "sendDate": "2026-12-11",
   "subject": "FirstNaz Weekly Guide",
@@ -85,5 +85,6 @@
     "©2026 Mount Vernon FirstNaz",
     "807 Coshocton Avenue, Mt Vernon, OH 43050",
     "Don't want these emails? Just reply and let me know."
-  ]
+  ],
+  "sentAt": "2026-12-11T18:51:36Z"
 }
