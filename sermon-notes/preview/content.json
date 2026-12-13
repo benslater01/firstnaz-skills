@@ -14,14 +14,24 @@
         "ref": "",
         "subpoints": [
           {
-            "template": "What if the life you are working so hard to build is costing you the things that matter the most?"
+            "template": "What if the life you are working so hard to build is costing you {blank}?",
+            "answers": [
+              "the things that matter the most"
+            ]
           },
           {
-            "template": "You can win in everything people see and measure in life and, along the way, still lose who you were created to be.",
+            "template": "You can win in everything people {blank} in life and, along the way, still lose who you were {blank}.",
+            "answers": [
+              "see and measure",
+              "created to be"
+            ],
             "detail": "³⁶ For what does it profit a man to gain the whole world and forfeit his soul? ³⁷ For what can a man give in return for his soul? (Mark 8:36-37)"
           },
           {
-            "template": "Jesus’s invitation to an abundant life begins with denying and dying to self.",
+            "template": "Jesus’s invitation to an abundant life begins with {blank} to self.",
+            "answers": [
+              "denying and dying"
+            ],
             "detail": "³⁴ And calling the crowd to him with his disciples, he said to them, “If anyone would come after me, let him deny himself and take up his cross and follow me.” (Mark 8:34)"
           }
         ]
@@ -31,14 +41,23 @@
         "ref": "",
         "subpoints": [
           {
-            "template": "Self-denial is intentionally removing self as the primary allegiance",
+            "template": "Self-denial is intentionally removing self as {blank}",
+            "answers": [
+              "the primary allegiance"
+            ],
             "detail": "⁶ For we know that our old self was crucified with him so that the body ruled by sin might be done away with, that we should no longer be slaves to sin— ⁷ because anyone who has died has been set free from sin. (Romans 6:6-7)"
           },
           {
-            "template": "Cross-bearing is a symbol of complete and utter submission"
+            "template": "Cross-bearing is a symbol of {blank}",
+            "answers": [
+              "complete and utter submission"
+            ]
           },
           {
-            "template": "You don’t lose your life when you surrender it to Jesus - you finally discover what life is meant to be"
+            "template": "You don’t lose your life when you surrender it to Jesus - you {blank}",
+            "answers": [
+              "finally discover what life is meant to be"
+            ]
           }
         ]
       }
