@@ -301,6 +301,10 @@ def cmd_color(project):
 
 def color_filter(angle_cfg, look=None):
     f = []
+    # rolloff: the camera records super-whites (luma 235-255) that would clip; ease luma above this knee back under 235
+    k = angle_cfg.get("rolloff")
+    if k:
+        f.append(f"lutyuv=y='if(gt(val,{k}),{k}+(235-{k})*(1-pow(1-min(1,(val-{k})/(255-{k})),2)),val)'")
     cm = angle_cfg.get("color_match")
     if cm:
         f.append("lutrgb=" + ":".join(f"{c}='clip(val*{g}+({o}),0,255)'" for c, (g, o) in cm.items()))
@@ -360,12 +364,13 @@ class Timeline:
     def __init__(self, segments, lead=0.0):
         self.map, t = [], lead
         for s in segments:
-            self.map.append((s["start"], s["end"], t)); t += s["end"] - s["start"]
+            sp = s.get("speed", 1.0)
+            self.map.append((s["start"], s["end"], t, sp)); t += (s["end"] - s["start"]) / sp
         self.end = t
 
     def out(self, mt):
-        for a, b, o in self.map:
-            if a - 1e-3 <= mt <= b + 1e-3: return o + (mt - a)
+        for a, b, o, sp in self.map:
+            if sp == 1.0 and a - 1e-3 <= mt <= b + 1e-3: return o + (mt - a)
         return None
 
 
@@ -385,7 +390,8 @@ def check(plan, section, work):
             if s["start"] < segs[j]["end"] - 1e-3 and segs[j]["start"] < s["end"] - 1e-3:
                 errs.append(f"segment {i}: overlaps segment {j}"); break
         if i and abs(s["start"] - segs[i - 1]["end"]) > 0.05 and ang == segs[i - 1].get("angle", plan["master"]) \
-                and not s.get("zoom") and not segs[i - 1].get("zoom"):
+                and not s.get("zoom") and not segs[i - 1].get("zoom") \
+                and not s.get("speed") and not segs[i - 1].get("speed"):
             errs.append(f"WARN segment {i}: jump cut on the same angle at {hms(s['start'])} (switch angle, punch in, or cover with b-roll)")
     for b in section.get("broll", []):
         if not Path(b["file"]).exists(): errs.append(f"b-roll missing: {b['file']}")
@@ -443,25 +449,39 @@ def build_ass(plan, sec, tl, W, H, path, vertical):
             ev.append(f"Dialogue: 2,{ass_time(t+0.15)},{ass_time(t+d)},LTTitle,,0,0,0,,{fade}{lt['title']}")
     if sec.get("captions"):
         tr = load(Path(path).parent / "transcript.json", {"words": []})
-        max_words = 3 if vertical else 7
-        chunk = []
+        # Phrase-length captions (up to two short lines on vertical) that stay up through brief pauses,
+        # so they don't flicker card to card. Override per section with caption_words / caption_chars.
+        max_words = sec.get("caption_words", 8 if vertical else 7)
+        max_chars = sec.get("caption_chars", 30 if vertical else 40)
+        line_chars = 16
+        caps, chunk = [], []
+        def two_lines(text):
+            if not vertical or len(text) <= line_chars: return text
+            ws = text.split(" ")
+            best = min(range(1, len(ws)), key=lambda i: abs(len(" ".join(ws[:i])) - len(" ".join(ws[i:]))))
+            return " ".join(ws[:best]) + r"\N" + " ".join(ws[best:])
         def flush():
             if not chunk: return
             s, e = tl.out(chunk[0]["s"]), tl.out(chunk[-1]["e"])
             if s is not None and e is not None and e > s:
                 text = " ".join(w["w"] for w in chunk)
-                if vertical: text = text.upper()
-                ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e + 0.05)},Cap,,0,0,0,,{text}")
+                caps.append([s, e + 0.05, two_lines(text.upper() if vertical else text)])
             chunk.clear()
         for w in tr["words"]:
             if tl.out(w["s"]) is None or tl.out(w["e"]) is None:
                 flush(); continue
-            if chunk and (w["s"] - chunk[-1]["e"] > 0.6 or len(chunk) >= max_words
-                          or len(" ".join(x["w"] for x in chunk)) > (18 if vertical else 40)):
+            nxt = " ".join(x["w"] for x in chunk + [w])
+            # a sentence's last word stays with its line rather than showing up alone
+            tail_ok = re.search(r"[.?!]$", w["w"]) and len(nxt) <= max_chars + 8 and len(chunk) <= max_words
+            if chunk and (w["s"] - chunk[-1]["e"] > 0.6
+                          or (not tail_ok and (len(chunk) >= max_words or len(nxt) > max_chars))):
                 flush()
             chunk.append(w)
-            if re.search(r"[.?!,]$", w["w"]): flush()
+            if re.search(r"[.?!]$", w["w"]) or (re.search(r",$", w["w"]) and len(chunk) >= 2): flush()
         flush()
+        for i in range(len(caps) - 1):  # hold through short pauses; never overlap the next caption
+            if caps[i + 1][0] - caps[i][1] < 0.8: caps[i][1] = caps[i + 1][0]
+        ev += [f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{t}" for s, e, t in caps]
     if not ev: return None
     Path(path).write_text(
         "[Script Info]\nScriptType: v4.00+\nWrapStyle: 0\nScaledBorderAndShadow: yes\n"
@@ -474,11 +494,24 @@ def build_ass(plan, sec, tl, W, H, path, vertical):
 
 
 # ---------- render ----------
-def frame_filter(W, H, zoom=1.0, cx=0.5, cy=0.5):
-    """Fill the frame (crop, never letterbox). zoom>1 punches in, a free 'third angle' on 4K or wide shots."""
+def pan_expr(keys):
+    """Piecewise-linear crop position over segment time t from [[t, cx], ...] (t relative to segment start)."""
+    # sum of clipped ramps, grouped in chunks: ffmpeg's expression parser has a ~100-level depth limit,
+    # which deeply nested if() or one long chain of '+' terms exceeds
+    keys = sorted(keys)
+    terms = [f"({x1 - x0:.4f})*clip((t{-t0:+.3f})/{max(t1 - t0, 1e-3):.3f}\\,0\\,1)"
+             for (t0, x0), (t1, x1) in zip(keys, keys[1:]) if abs(x1 - x0) > 1e-4]
+    groups = ["(" + "+".join(terms[i:i + 12]) + ")" for i in range(0, len(terms), 12)]
+    return f"({keys[0][1]:.4f}" + "".join("+" + g for g in groups) + ")"
+
+
+def frame_filter(W, H, zoom=1.0, cx=0.5, cy=0.5, pan=None):
+    """Fill the frame (crop, never letterbox). zoom>1 punches in, a free 'third angle' on 4K or wide shots.
+    pan: [[t, cx], ...] keyframes (segment time) for a smooth follow-pan instead of a fixed cx."""
     z = max(1.0, zoom)
+    xs = f"(iw-{W})*{pan_expr(pan)}" if pan else f"(iw-{W})*{cx}"
     return (f"scale={W}*{z}:{H}*{z}:force_original_aspect_ratio=increase,"
-            f"crop={W}:{H}:(iw-{W})*{cx}:(ih-{H})*{cy},setsar=1")
+            f"crop={W}:{H}:{xs}:(ih-{H})*{cy},setsar=1")
 
 
 def card(path, W, H, fps, dur, enc, text=None):
@@ -527,6 +560,11 @@ def cmd_render(project, short=False, preview=False, name=None):
         card(tmp / "intro.mov", W, H, fps, d, enc); clips.append(tmp / "intro.mov"); lead = d
     master = plan["master"]
     mfile = angle_file(work, plan, master)
+    # optional cleaned voice track on the master clock (e.g. work/voice_clean.wav); video still comes from the angles
+    if plan.get("voice_file"):
+        vf_path = Path(plan["voice_file"]); vf_path = vf_path if vf_path.is_absolute() else work / vf_path
+        if not vf_path.exists(): sys.exit(f"voice_file missing: {vf_path}")
+        mfile = vf_path
     look = plan.get("look")
     segs = sec["segments"]
     for i, s in enumerate(segs):
@@ -538,14 +576,23 @@ def cmd_render(project, short=False, preview=False, name=None):
         af = ["aresample=48000", "aformat=channel_layouts=stereo"]
         if fi: af.append("afade=in:d=0.02")
         if fo: af.append(f"afade=out:st={max(0, d - 0.03):.3f}:d=0.03")
-        vf = color_filter(a, look) + [frame_filter(W, H, s.get("zoom", 1.0), *s.get("center", [0.5, 0.5])
-                                                    if not vertical else (s.get("crop_x", a.get("crop_x", 0.5)), 0.5)),
+        pan = [[k[0] - s["start"], k[1]] for k in s["pan"]] if vertical and s.get("pan") else None
+        # per-segment color_match / adjust override the angle's (one camera moving through mixed light)
+        ca = {**a, **{k: s[k] for k in ("color_match", "adjust") if k in s}}
+        sp = s.get("speed", 1.0)
+        vf = color_filter(ca, look) + ([f"setpts=(PTS-STARTPTS)/{sp}"] if sp != 1.0 else []) + [frame_filter(W, H, s.get("zoom", 1.0), *s.get("center", [0.5, 0.5])
+                                                    if not vertical else (s.get("crop_x", a.get("crop_x", 0.5)), 0.5), pan=pan),
                                        f"fps={fps}", "format=yuv420p"]
         clip = tmp / f"seg_{i:03d}.mov"
-        run(["ffmpeg", "-ss", f"{s['start'] + a.get('offset', 0):.3f}", "-i", angle_file(work, plan, ang),
-             "-ss", f"{s['start']:.3f}", "-i", mfile, "-t", f"{d:.3f}",
-             "-map", "0:v:0", "-map", "1:a:0", "-vf", ",".join(vf), "-af", ",".join(af),
-             *enc, "-c:a", "pcm_s16le", clip])
+        if sp != 1.0:  # fast motion: picture only (silence, so the music swells), output lasts d/speed
+            run(["ffmpeg", "-ss", f"{s['start'] + a.get('offset', 0):.3f}", "-t", f"{d:.3f}", "-i", angle_file(work, plan, ang),
+                 "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{d / sp:.3f}",
+                 "-map", "0:v:0", "-map", "1:a:0", "-vf", ",".join(vf), *enc, "-c:a", "pcm_s16le", clip])
+        else:
+            run(["ffmpeg", "-ss", f"{s['start'] + a.get('offset', 0):.3f}", "-i", angle_file(work, plan, ang),
+                 "-ss", f"{s['start']:.3f}", "-i", mfile, "-t", f"{d:.3f}",
+                 "-map", "0:v:0", "-map", "1:a:0", "-vf", ",".join(vf), "-af", ",".join(af),
+                 *enc, "-c:a", "pcm_s16le", clip])
         clips.append(clip)
         print(f"  segment {i+1}/{len(segs)} {ang} {hms(s['start'])}-{hms(s['end'])}", flush=True)
     if outro:
