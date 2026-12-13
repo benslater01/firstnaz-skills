@@ -97,6 +97,7 @@ Turns Sunday's sermon into vertical Reels/Shorts. One angle (the livestream came
 3. `./edit transcribe sermon-<date>`, then read `work/transcript.txt`.
 4. Pick moments that work for someone who doesn't go to church: a real struggle named plainly, a line worth repeating, a short story, a funny moment. Each 30 to 60 seconds, a hook in the first 3 seconds, one idea, a natural ending. Skip inside jokes, church announcements, and anything that needs the rest of the sermon to make sense.
 5. `./edit stills sermon-<date> <times>` and set `crop_x` per segment so the pastor stays centered in 9:16 (he moves; check each moment).
+   Ben wants the crop to follow him throughout: when he walks, give the segment `"pan": [[t, cx], ...]` (master-clock seconds, every ~0.5 s) instead of a fixed `crop_x`, for a smooth follow-pan. Get his position from frames (e.g. skin-tone column centroid in the top band of the wide shot), smooth over ~1 s, and convert with `cx = (x - 0.158) / 0.684` at zoom 1. Skip stretches with burned-in lower-third graphics.
 6. Write each as `plan["shorts"]["<slug>"]` (same shape as `short`: `captions: true`, `outro: false`, segments; music usually off for sermon clips). `./edit check`, then `./edit render sermon-<date> --short <slug> --preview` for each and show Ben. Final: `--short <slug>` writes `out/short-<slug>.mp4`.
 7. Fix misheard names and church words in `work/transcript.json` before the final render (captions come from it).
 
@@ -154,6 +155,9 @@ All times are master-clock seconds, the same clock as the transcript.
 - `color_match`: per channel [gain, offset] on 0 to 255 (`color` fills it in). `adjust`/`look`: brightness -0.1 to 0.1, contrast 0.9 to 1.1, saturation 0.9 to 1.2, gamma, warmth -1 to 1. Stay subtle.
 - `music`: `mood` + `energy` auto-picks; the render adds `file` (relative to `music/`) to pin it. Set `file` yourself only to force a track.
 - `broll.at` must land inside a kept segment. `src_in` is where to start inside the clip.
+- `speed` (segment): fast motion, e.g. `{"start": 141.0, "end": 161.6, "angle": "A", "speed": 22}`. The picture plays `speed` times faster and the segment lasts `(end - start) / speed` in the output. There's no voice under it, so the music swells. Use it for walks between interviews or locations (about 0.7 to 1.5 s each); it also hides the jump on either side. Captions, b-roll and lower thirds never land inside one.
+- `color_match` / `adjust` (segment): override the angle's grade for that segment. Use them when one camera moves through mixed light (lobby run-and-gun). Measure each scene (median luma, neutral-pixel r/g and b/g), give every segment in a scene the same values, and move each scene about 70% of the way toward a shared target. `gamma` below 1 darkens and above 1 lifts.
+- `rolloff` (angle): luma knee, e.g. `175`. Many cameras record super-whites (luma 235-255) that would otherwise clip to flat white. Luma above the knee eases back under 235 so walls and signs keep detail. Check with `ffmpeg ... -vf extractplanes=y` (a `format=gray` frame rescales and misleads). If more than a few percent of a bright frame sits above 235, set it.
 
 ## Output
 
@@ -163,6 +167,7 @@ All times are master-clock seconds, the same clock as the transcript.
 - Audio: high-pass at 80 Hz and light denoise on the voice (`"denoise": false` to skip), then loudness normalized.
   `"voice": "raw"` at the top of plan.json keeps the voice as recorded: no high-pass or denoise, and loudness comes from one fixed gain (measured in a first pass) plus a fast limiter on the few peaks it pushes past -1.5 dBTP. Use it when the source is already pro audio. (One-pass `loudnorm` rides the level like a compressor, which audibly changes a clean voice.)
   `"voice_file": "voice_clean.wav"` (relative to `work/`, or absolute) takes the voice from a prepared track on the master clock instead of the master camera file; video still comes from the angles. Use it when a voice needs cleanup the render can't do. Ben's rule: cleanup must never change the voice itself and must not sound AI-processed, so stick to classic filters: take the lav's main channel for both sides (the second channel is often the same mic, quieter), high-pass ~70 Hz, very narrow notches on hum (60/120/180 Hz), a light `adeclick`, and lower only the pauses (no voiced speech within ~0.25 s) by about 9 dB for breaths and clicks. Check that speech regions are unchanged before using it.
+- Clipping: some cameras record the mic twice, the second channel a few dB lower as a safety track. If one channel clips, compare them (correlation ~1.0, constant gain gap): if they match, use the clean one as `voice_file` on both sides.
 - Cut points: transcript word times can be off by up to ~0.5 s. Before previewing, check every cut that jumps in time against the audio level (10 ms steps): each edge should sit in real silence, with no fragment of a neighboring word.
 
 ## Music library
