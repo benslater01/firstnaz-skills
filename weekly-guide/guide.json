@@ -1,7 +1,7 @@
 {
   "status": "sent",
-  "proofSentAt": "2026-12-03T18:49:25Z",
-  "sendDate": "2026-12-04",
+  "proofSentAt": "2026-12-10T18:48:30Z",
+  "sendDate": "2026-12-11",
   "subject": "FirstNaz Weekly Guide",
   "greeting": "Hi team,",
   "intro": [
@@ -45,7 +45,7 @@
       "date": "2026-12-13",
       "label": "December 13",
       "title": "Christmas Experience",
-      "detail": "(6p in the Family Life Center)"
+      "detail": "(6p in the Sanctuary)"
     },
     {
       "date": "2026-12-20",
@@ -69,11 +69,6 @@
       "until": "2026-12-24",
       "images": [
         {
-          "src": "christmas-experience-2026.jpg",
-          "alt": "Christmas Experience, December 13, 6 PM, Family Life Center",
-          "until": "2026-12-13"
-        },
-        {
           "src": "christmas-eve-2026.jpg",
           "alt": "Christmas Eve Services, December 24, 4:00 and 6:00 PM",
           "until": "2026-12-24"
@@ -82,13 +77,14 @@
     }
   ],
   "sermon": {
-    "title": "Do you believe?",
-    "videoId": "m5UC_hesPqo",
+    "title": "You Were Made for More",
+    "videoId": "cmeLTv3KpLA",
     "blurb": "Missed Sunday’s message? Catch up anytime and be encouraged by God’s Word. Listen online and stay connected to what God is doing in our church family."
   },
   "footer": [
     "©2026 Mount Vernon FirstNaz",
     "807 Coshocton Avenue, Mt Vernon, OH 43050",
     "Don't want these emails? Just reply and let me know."
-  ]
+  ],
+  "sentAt": "2026-12-11T18:51:36Z"
 }

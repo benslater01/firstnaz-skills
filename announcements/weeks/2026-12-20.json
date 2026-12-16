@@ -1,0 +1,97 @@
+{
+  "sunday": "2026-12-20",
+  "status": "proposed",
+  "proposalSentAt": "2026-12-15T19:49:29Z",
+  "host": "Jadon Bird",
+  "options": [
+    {
+      "id": "A",
+      "title": "Night of Worship in Lexington tonight",
+      "when": "Tonight, Sunday, December 20, 6:00 PM, FirstNaz Lexington (154 Clever Lane, Lexington)",
+      "source": "Church newsletter (Dec 11), Planning Center calendar, Weekly Guide, Jim's Dec 4 planning email",
+      "why": "It happens this Sunday, and you picked it last week (held from 12.13 for the cap), so this is its one shot from the stage.",
+      "bullets": [
+        "If you've been looking for one evening this week to slow down and worship before Christmas gets busy, tonight is a great chance to do that with your church family.",
+        "The Night of Worship starts at 6:00 PM at FirstNaz Lexington on Clever Lane, with worship, baptisms, and a candlelight service as we celebrate what God is starting there.",
+        "Plan to bring your family up tonight, because it means a lot to the people gathering in Lexington to see this whole church show up for them."
+      ],
+      "flags": [
+        "There's no Night of Worship slide in the 2026-3 Announcements folder. If you want the address on screen, you'd need to add one.",
+        "Jim's email asks teams to meet in the main foyer after the second service to load up for Lexington. I left that out since it's for the volunteer teams, not the whole room. Say so if you want a line for it.",
+        "Jadon is your host and was on Jim's Lexington email, so he'd be a natural voice for this one."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Christmas Eve: Carols by Candlelight",
+      "when": "Thursday, December 24, 4:00 and 6:00 PM, sanctuary",
+      "source": "Church newsletter (Dec 11), Planning Center calendar, Weekly Guide (invite cards in the lobby), Christmas Eve slide",
+      "why": "Biggest invite night of the year, and this is the last Sunday before it. There's already a slide for it.",
+      "bullets": [
+        "Christmas Eve is one of the few nights all year when people who don't usually go to church are actually open to coming, so think about who in your life might say yes this time.",
+        "Our Carols by Candlelight services are this Thursday, December 24, at 4:00 and 6:00 PM in the sanctuary, where we'll sing carols together and celebrate the birth of Jesus by candlelight.",
+        "Grab an invite card from the lobby on your way out today, and hand it to that person sometime before Thursday."
+      ],
+      "flags": [
+        "The Weekly Guide says invite cards have been in the lobby since Nov 29. Worth a quick check that there are still enough out on Sunday."
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Next Step U: Baptism (January 10)",
+      "when": "Sunday, January 10, right after the 10:00 service",
+      "source": "Connections calendar",
+      "why": "A sign-up item three weeks out, and sign-ups go earlier than show-ups. It also works on Dec 27 if you'd rather keep this week all Christmas.",
+      "bullets": [
+        "If you've been following Jesus for a while but have never been baptized, or you've wondered what baptism really means, this class is a low-pressure place to start.",
+        "Next Step U: Baptism meets Sunday, January 10, right after the 10:00 service, and it's a short class built to help you understand baptism and think through whether it's your next step.",
+        "If you'd like to come, let us know on the Next Steps form using the QR code in front of you."
+      ],
+      "flags": [
+        "This date is only on your Connections calendar. It's not on the Planning Center calendar or in the newsletter yet, so please confirm it's still Jan 10.",
+        "Jan 10 is still a two-service Sunday (11:30 returns Jan 17), so I put the class after the 10:00. No room is listed anywhere.",
+        "No source says how people sign up. I used the Next Steps form like last time. Change it if there's a different way."
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Pray First (January 6)",
+      "when": "Wednesday, January 6, 7:00 PM, sanctuary",
+      "source": "Planning Center calendar (first Wednesday of every month), church newsletter (Dec 2 Pray First edition)",
+      "why": "Church-wide prayer night to start the new year, a little over two weeks out. Dec 27 would work just as well.",
+      "bullets": [
+        "If you'd like to start the new year by putting prayer first, before the resolutions and the busy calendar kick in, Pray First is a simple way to do that together.",
+        "It's Wednesday, January 6, at 7:00 PM in the sanctuary, with family worship, a devotional, and time to pray, and it's built for families to come together.",
+        "Put it on your calendar now so that first Wednesday of the year is already set aside."
+      ],
+      "flags": [
+        "Details come from the Dec 2 newsletter (first Wednesday of each month, 7 PM, sanctuary). Nothing newer confirms the January night, though Planning Center has it on Jan 6."
+      ]
+    }
+  ],
+  "skipped": [
+    "Salvation Army Red Kettle (Kroger, Thu Dec 17): it happens before Sunday.",
+    "Lexington load-up after the second service: logistics for the volunteer teams on Jim's list, not a whole-church ask.",
+    "Two services until the new year / 11:30 returns Jan 17: everyone in the room already found a service. The return is a better fit for Jan 3 or Jan 10.",
+    "Hymn Sing (Dec 27) and Father's Table Pantry (Dec 26): one group or recurring.",
+    "Volunteer Summit (Jan 21): a month out. Better on Jan 3 or Jan 10.",
+    "Contribution envelopes, Update Your Info, Church Center app (newsletter): logistics.",
+    "Youth, PreTeens, Hot Meal, small groups, Safety Team: recurring or subgroup.",
+    "Slides: the 2026-3 Announcements folder hasn't changed since Nov 13. The Christmas Eve slide backs up B; nothing new beyond that.",
+    "No announcement requests in your inbox in the last 2 weeks, and nothing new from Joe or Mark."
+  ],
+  "notes": [
+    "Jadon Bird is Service Host on the Dec 20 Weekend Services plan. His email is already in announcement-hosts.json, so he'll get the final Friday with Joe and Mark.",
+    "My top two are A and B: A happens Sunday night and B is the last Sunday before Christmas Eve. C and D both hold fine for Dec 27.",
+    "Planning Center's calendar still shows the 11:30 AM Sunday Worship on Dec 20 and Dec 27. You may want those removed so Church Center matches."
+  ],
+  "picked": [],
+  "final": [],
+  "sentAt": null,
+  "sentTo": [],
+  "recommended": [
+    "A",
+    "B"
+  ],
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B432351AC-793A-45C7-8120-0DA6FF7F48CA%7D&file=2026-12-20%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+}

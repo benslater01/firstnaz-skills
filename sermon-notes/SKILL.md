@@ -9,6 +9,8 @@ All paths below are relative to this `sermon-notes/` folder (repo: benslater01/f
 - Live page: https://www.firstnaz.net/sermon-notes (embeds https://benslater01.github.io/firstnaz-skills/sermon-notes/widget.js)
 - Preview link for Ben: https://benslater01.github.io/firstnaz-skills/sermon-notes/preview/
 
+**Sending email:** every email this skill sends goes through `../email/README.md` (Power Automate Outbox, with Ben's HTML signature added by `../email/outbox.py`). Don't use outlook_send_mail except as that file's fallback.
+
 Each week only `content.json` changes. `widget.js` holds the layout and should not need edits.
 
 ## Blanks: Ben pastes the notes back (every week)

@@ -6,8 +6,9 @@ Run through the `edit` wrapper:
   ./edit post reel PROJECT SLUG --caption-file F [--when ISO] [--fb-only|--ig-only] [--yes]
       Facebook Reel (scheduled when --when is given, or now) and Instagram Reel (now only:
       Meta can't schedule Instagram, so with --when it does Facebook only; run --ig-only at the time).
-  ./edit post short PROJECT SLUG --title "..." --description-file F [--when ISO] [--yes]
-      YouTube Short (public now, or scheduled with --when).
+  ./edit post short PROJECT SLUG --title "..." --description-file F [--when ISO] [--thumbnail IMG] [--yes]
+      YouTube Short (public now, or scheduled with --when). --thumbnail: custom cover (JPG/PNG, under 2 MB;
+      the channel must be phone-verified for custom thumbnails).
   ./edit post analytics [--days 28]
       Read-only YouTube Studio numbers: views, watch time, subscribers, Shorts vs videos vs
       livestreams, subscribers vs not, traffic sources, top videos. Needs the YouTube Analytics
@@ -59,7 +60,8 @@ def http(method, url, data=None, headers=None, raw=None, json_body=False):
     try:
         with urllib.request.urlopen(req, timeout=900) as r:
             txt = r.read().decode(errors="replace")
-            return r.headers, (json.loads(txt) if txt.strip()[:1] in "{[" else txt)
+            # empty bodies (e.g. YouTube's resumable-upload start) are not JSON: "" is "in" any string
+            return r.headers, (json.loads(txt) if txt.strip() and txt.strip()[0] in "{[" else txt)
     except urllib.error.HTTPError as e:
         sys.exit(f"{method} {url.split('?')[0]} failed ({e.code}): {e.read().decode(errors='replace')[:600]}")
 
@@ -120,22 +122,66 @@ def fb_reel(pg, path, caption, when):
     print(f"Facebook Reel {'scheduled for ' + when.isoformat() if when else 'published'}: video {vid} {json.dumps(r)}")
 
 
-def ig_reel(pg, path, caption):
+def ig_upload(uri, token, path, tries=3):
+    """Send the video to an Instagram container's rupload uri. Returns True once the upload server says OK.
+
+    Instagram's upload server checks the whole video before it answers and gives up after ~32 s, so Reels
+    longer than ~30 s often get 400 ProcessingFailedError ("retriable": false, despite the label). Posting the
+    same file to the same uri again often answers in a few seconds with success (tested 2026-12-08 on a 58 s
+    short: 35 s fail, then 3 s OK), but sometimes a container never takes it; ig_reel then starts a new one.
+    """
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        body = f.read()
+    hdrs = {"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size), "Content-Type": "application/octet-stream"}
+    for n in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(uri, data=body, headers=hdrs, method="POST"), timeout=900):
+                return True
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="replace")[:300]
+            if e.code != 400 or "ProcessingFailedError" not in msg:
+                sys.exit(f"Instagram upload failed ({e.code}): {msg}")
+            print(f"  Instagram's upload server timed out checking the video (try {n}/{tries}).")
+            time.sleep(5 * n)
+    return False
+
+
+def ig_status(cid, t):
+    _, s = http("GET", f"{GRAPH}/{cid}?" + urllib.parse.urlencode({"fields": "status_code,status", "access_token": t}))
+    return s.get("status_code"), s
+
+
+def ig_reel(pg, path, caption, containers=3):
     acct = pg.get("instagram_business_account") or sys.exit("No Instagram account linked to the Page.")
     t, ig = pg["access_token"], acct["id"]
-    _, r = http("POST", f"{GRAPH}/{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                                                "share_to_feed": "true", "access_token": t})
-    cid = r["id"]
-    rupload(r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GV}/{cid}", t, path)
-    for _ in range(60):
-        _, s = http("GET", f"{GRAPH}/{cid}?" + urllib.parse.urlencode({"fields": "status_code,status", "access_token": t}))
-        if s.get("status_code") == "FINISHED":
+    cid = None
+    for c in range(1, containers + 1):
+        _, r = http("POST", f"{GRAPH}/{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                                                    "share_to_feed": "true", "access_token": t})
+        cid = r["id"]
+        ok = ig_upload(r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GV}/{cid}", t, path)
+        # An accepted upload gets 10 minutes to process. A refused one occasionally finishes anyway, but usually
+        # sits at IN_PROGRESS forever, so give it one minute and then start over with a new container.
+        for _ in range(60 if ok else 6):
+            code, s = ig_status(cid, t)
+            if code == "FINISHED":
+                break
+            if code in ("ERROR", "EXPIRED"):
+                if ok:
+                    sys.exit(f"Instagram couldn't process the video: {s}")
+                break
+            time.sleep(10)
+        else:
+            if ok:
+                sys.exit("Instagram is still processing after 10 minutes. Nothing was published; try --ig-only again later.")
+        if code == "FINISHED":
             break
-        if s.get("status_code") in ("ERROR", "EXPIRED"):
-            sys.exit(f"Instagram couldn't process the video: {s}")
-        time.sleep(10)
+        if c < containers:
+            print(f"  Instagram didn't take the upload; starting over with a new container ({c + 1}/{containers})...")
     else:
-        sys.exit("Instagram is still processing after 10 minutes. Nothing was published; try --ig-only again later.")
+        sys.exit("Instagram's upload server kept refusing the video (its ~30 s check timeout). Nothing was published;\n"
+                 "try --ig-only again in a few minutes, or post it from the Instagram app.")
     _, r = http("POST", f"{GRAPH}/{ig}/media_publish", {"creation_id": cid, "access_token": t})
     _, m = http("GET", f"{GRAPH}/{r['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": t}))
     print(f"Instagram Reel published: {m.get('permalink')}")
@@ -196,7 +242,7 @@ def yt_check():
         print("  ! That doesn't look like the FirstNaz channel. Run youtube-login again and pick the FirstNaz channel.")
 
 
-def yt_short(path, title, desc, when):
+def yt_short(path, title, desc, when, thumb=None):
     tok = yt_token()
     size = os.path.getsize(path)
     status = {"privacyStatus": "private" if when else "public", "selfDeclaredMadeForKids": False}
@@ -209,12 +255,35 @@ def yt_short(path, title, desc, when):
     with open(path, "rb") as f:
         _, r = http("PUT", hdrs["Location"], raw=f.read(), headers={"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
     vid = r["id"]
-    _, s = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}", headers={"Authorization": f"Bearer {tok}"})
-    st = (s.get("items") or [{}])[0].get("status", {})
-    print(f"YouTube Short uploaded: https://youtube.com/shorts/{vid}  privacy={st.get('privacyStatus')} publishAt={st.get('publishAt')}")
+    print(f"YouTube Short uploaded: https://youtube.com/shorts/{vid} (waiting for YouTube to process it...)")
+    # A healthy short processes in well under a minute. On 2026-12-07 one (le-9aVq0bKM) stalled in "processing"
+    # for 20+ hours while a private copy of the same file went through in ~30 s, so a stall is YouTube's side;
+    # say so now instead of reporting success.
+    st, proc = {}, None
+    for _ in range(40):
+        _, s = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails&id={vid}",
+                    headers={"Authorization": f"Bearer {tok}"})
+        it = (s.get("items") or [{}])[0]
+        st, pd = it.get("status", {}), it.get("processingDetails", {})
+        proc = pd.get("processingStatus")
+        if proc in ("succeeded", "failed", "terminated"):
+            break
+        time.sleep(15)
+    print(f"  processing={proc} privacy={st.get('privacyStatus')} publishAt={st.get('publishAt')}")
+    if proc in ("failed", "terminated") or st.get("uploadStatus") in ("failed", "rejected"):
+        print(f"  ! YouTube rejected the video: {st.get('failureReason') or st.get('rejectionReason') or proc}")
+    elif proc != "succeeded":
+        print("  ! Still processing after 10 minutes. If YouTube Studio still shows it processing in an hour, it's stuck on\n"
+              "    YouTube's side: delete it in Studio and run this command again (the file itself is fine).")
     if not when and st.get("privacyStatus") != "public":
         print("  ! YouTube kept it private. Google locks uploads from unverified API projects to private until the project passes\n"
               "    YouTube's API audit. Ben can switch it to Public in the YouTube Studio app (one tap) until then.")
+    if thumb:
+        ctype = "image/png" if thumb.suffix.lower() == ".png" else "image/jpeg"
+        http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+             raw=thumb.read_bytes(), headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype})
+        print(f"  thumbnail set from {thumb.name} (YouTube shows it on the channel, search and the watch page;"
+              " the Shorts feed may still show a frame)")
 
 
 def yt_analytics(days):
@@ -314,10 +383,14 @@ def main(args, root):
                 sys.exit("YouTube titles max out at 100 characters.")
             if "—" in title + desc:
                 sys.exit("Title or description has an em dash. Fix it first.")
-            print(f"YouTube Short {path.name} ({mb:.0f} MB) | {'scheduled ' + when.isoformat() if when else 'public now'}\nTitle: {title}\n---\n{desc}\n---")
+            thumb = Path(opt(args, "--thumbnail")) if opt(args, "--thumbnail") else None
+            if thumb and (not thumb.exists() or thumb.stat().st_size > 2_000_000):
+                sys.exit(f"Thumbnail missing or over 2 MB: {thumb}")
+            print(f"YouTube Short {path.name} ({mb:.0f} MB) | {'scheduled ' + when.isoformat() if when else 'public now'}"
+                  f"{' | thumbnail ' + thumb.name if thumb else ''}\nTitle: {title}\n---\n{desc}\n---")
             if not yes:
                 return print("Dry run. Add --yes to upload.")
-            yt_short(path, title, desc, when)
+            yt_short(path, title, desc, when, thumb)
     else:
         sys.exit(__doc__)
 

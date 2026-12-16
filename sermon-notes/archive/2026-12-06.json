@@ -1,0 +1,73 @@
+{
+  "series": "Christmas at the Movies",
+  "weekDate": "Week 2 · December 6",
+  "sermonTitle": "You Were Made for More",
+  "scripture": "Ephesians 1:3-14, 1 Peter 2:9-10, Genesis 1-3, Romans 8:14-17, 2 Corinthians 5:17, Romans 5:8",
+  "buildingBlocksTitle": "",
+  "buildingBlocks": [],
+  "outline": {
+    "title": "The Santa Clause",
+    "reference": "Ephesians 1:3-14, 1 Peter 2:9-10, Genesis 1-3, Romans 8:14-17, 2 Corinthians 5:17, Romans 5:8",
+    "points": [
+      {
+        "label": "Theme",
+        "ref": "",
+        "subpoints": [
+          {
+            "template": "Are you living out the identity God has for you, or are you {blank}?",
+            "answers": [
+              "settling for something less"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Made for Relationship",
+        "ref": "",
+        "subpoints": [
+          {
+            "template": "You were made for a {blank}",
+            "answers": [
+              "relationship with God"
+            ],
+            "detail": "Imago Dei – {blank}",
+            "detailAnswers": [
+              "image of God"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "A New Identity",
+        "ref": "",
+        "subpoints": [
+          {
+            "template": "You are given a {blank}",
+            "answers": [
+              "new identity in Christ"
+            ],
+            "detail": "Jesus didn’t come to make your {blank} – he came to {blank}",
+            "detailAnswers": [
+              "life better",
+              "give new life"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Extraordinary Purposes",
+        "ref": "",
+        "subpoints": [
+          {
+            "template": "You are invited to live out {blank}",
+            "answers": [
+              "His extraordinary purposes"
+            ]
+          }
+        ]
+      }
+    ],
+    "notesPlaceholder": "Jot down anything from the message you want to remember..."
+  },
+  "discussion": []
+}

@@ -13,6 +13,8 @@ Automations for Mount Vernon First Church of the Nazarene, run by Claude schedul
 
 GitHub Pages serves this repo at https://benslater01.github.io/firstnaz-skills/ (sermon notes widget, Weekly Guide images, announcement Word docs).
 
+**Email:** every email sent from Ben's Outlook (except the Weekly Guide) goes out with his HTML signature through [email/README.md](email/README.md).
+
 **This repo is public.** Never commit recipient lists or personal email addresses.
 
 To add a skill: make a new folder with a `SKILL.md` (front matter `name` and `description`, then the instructions), and point its scheduled task at that file.
