@@ -43,7 +43,7 @@
   "posts": [
     {
       "id": "A",
-      "day": "Wed Dec 16",
+      "day": "Wed Dec 16, 6:30 PM",
       "platforms": [
         "facebook",
         "instagram"
@@ -71,12 +71,15 @@
         "Christmas Eve times from Planning Center (4 and 6 PM).",
         "Dec 16: keys photo added, general caption, 8-tag set (second hashtag test)."
       ],
-      "when": null,
-      "published": {}
+      "when": "2026-12-16T18:30-05:00",
+      "published": {
+        "facebook": "102035151530396_1228123559743577 (scheduled 2026-12-16 18:30)",
+        "instagram": "send_later trig_01Wac8ofYc49sKGVtpctAauX at 18:30"
+      }
     }
   ],
   "status": "drafted",
   "draftedAt": "2026-12-16",
-  "approvedAt": null,
+  "approvedAt": "2026-12-16",
   "results": {}
 }
