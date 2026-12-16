@@ -1,7 +1,7 @@
 {
-  "status": "sent",
-  "proofSentAt": "2026-12-10T18:48:30Z",
-  "sendDate": "2026-12-11",
+  "status": "proofed",
+  "proofSentAt": "2026-12-16T20:51:32Z",
+  "sendDate": "2026-12-18",
   "subject": "FirstNaz Weekly Guide",
   "greeting": "Hi team,",
   "intro": [
@@ -17,36 +17,6 @@
     "Father’s Table Food Pantry (Every Wednesday @ 4p AND the 4th Saturday of the Month)"
   ],
   "upcoming": [
-    {
-      "date": "2026-12-13",
-      "label": "December 13",
-      "title": "Turn the Tide Gift Deadline",
-      "detail": "(bring gifts back to the tree in the lobby)"
-    },
-    {
-      "date": "2026-12-13",
-      "label": "December 13",
-      "title": "Two Services Until the New Year",
-      "detail": "(8:30 & 10:00 AM, the 11:30 service takes a break)"
-    },
-    {
-      "date": "2026-12-13",
-      "label": "December 13",
-      "title": "Baptism Sunday",
-      "detail": "(in both services, sign up through the Next Steps form)"
-    },
-    {
-      "date": "2026-12-13",
-      "label": "December 13",
-      "title": "Next Step U: SHAPEd for Ministry",
-      "detail": "(after the 10:00 service)"
-    },
-    {
-      "date": "2026-12-13",
-      "label": "December 13",
-      "title": "Christmas Experience",
-      "detail": "(6p in the Sanctuary)"
-    },
     {
       "date": "2026-12-20",
       "label": "December 20",
@@ -77,14 +47,13 @@
     }
   ],
   "sermon": {
-    "title": "You Were Made for More",
-    "videoId": "cmeLTv3KpLA",
+    "title": "Gain the Whole World",
+    "videoId": "_8nGcxys4bE",
     "blurb": "Missed Sunday’s message? Catch up anytime and be encouraged by God’s Word. Listen online and stay connected to what God is doing in our church family."
   },
   "footer": [
     "©2026 Mount Vernon FirstNaz",
     "807 Coshocton Avenue, Mt Vernon, OH 43050",
     "Don't want these emails? Just reply and let me know."
-  ],
-  "sentAt": "2026-12-11T18:51:36Z"
+  ]
 }
