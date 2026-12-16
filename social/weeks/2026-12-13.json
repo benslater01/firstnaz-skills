@@ -73,12 +73,12 @@
       ],
       "when": "2026-12-16T18:30-05:00",
       "published": {
-        "facebook": "102035151530396_1228123559743577 (scheduled 2026-12-16 18:30)",
-        "instagram": "send_later trig_01Wac8ofYc49sKGVtpctAauX at 18:30"
+        "facebook": "102035151530396_1228123559743577 (2026-12-16 18:30)",
+        "instagram": "https://www.instagram.com/p/DhByevqG6ZP/"
       }
     }
   ],
-  "status": "drafted",
+  "status": "approved",
   "draftedAt": "2026-12-16",
   "approvedAt": "2026-12-16",
   "results": {}
