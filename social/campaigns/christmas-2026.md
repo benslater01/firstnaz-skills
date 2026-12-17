@@ -24,7 +24,7 @@ If it's been a while since you've been to church, Christmas Eve is a really good
 ## Status
 - [x] Design dropped in OneDrive (Christmas Eve Carousel.jpg, 4320x1080; Ben kept "It's tiiiiime for" and left date/address to the caption)
 - [x] Split, shown to Ben, approved Dec 6
-- [ ] Facebook scheduled / Instagram published
+- [x] Facebook published Dec 17 12:15 PM (post 102035151530396_1217548800801053, single 4:5 graphic) / Instagram published Dec 17 12:15 PM (https://www.instagram.com/p/DhDsYwhDYy2/, 4 square slides)
 
 ## Dec 6 review of first draft
 - Slide text crossed the last seam (CHRISTMAS EVE and 4 & 6 PM split between slides). Everything after the stretched word must sit fully on the last slide, 80 px from its edges.
