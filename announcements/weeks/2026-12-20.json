@@ -1,6 +1,6 @@
 {
   "sunday": "2026-12-20",
-  "status": "approved",
+  "status": "sent",
   "proposalSentAt": "2026-12-15T19:49:29Z",
   "host": "Jadon Bird",
   "options": [
@@ -107,8 +107,13 @@
       ]
     }
   ],
-  "sentAt": null,
-  "sentTo": [],
+  "sentAt": "2026-12-18T17:58:00Z",
+  "sentTo": [
+    "Joe Proudfoot",
+    "Mark Owen",
+    "Jadon Bird",
+    "Ben Slater (BCC)"
+  ],
   "recommended": [
     "A",
     "B"
