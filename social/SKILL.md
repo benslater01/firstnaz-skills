@@ -107,6 +107,6 @@ Any vertical video that goes out as a Reel also goes to YouTube as a Short, the 
 - Service times and event details come only from Planning Center or the website. Never invent a detail; flag it.
 
 ## Publishing permissions
-Two Meta accounts: Mount Vernon (Page 102035151530396, @firstnazmv, the default) and the Lexington campus. Every `publish.py` and `post.py` command takes `--page mv` or `--page lex`; always pass it, and confirm the "Page:" line in the dry run before `--yes`. YouTube is one channel for both.
+Two Meta accounts: Mount Vernon (Page 102035151530396, @firstnazmv, the default) and Lexington (Page 1404565882731730 "Lexington FirstNaz", @firstnazlex, linked Dec 18, 2026). Every `publish.py` and `post.py` command takes `--page mv` or `--page lex`; always pass it, and confirm the "Page:" line in the dry run before `--yes`. YouTube is one channel for both.
 
 `publish.py` uses the same Meta System User token as `../digital-analyst/meta.py`, with `pages_manage_posts`, `instagram_content_publish` and `business_management` added. If a publish fails with a permissions error, ask Ben to regenerate the token with those permissions and save it in the environment's network secret for graph.facebook.com.
