@@ -13,6 +13,7 @@ Starting point from the Dec 1, 2026 audit (Meta and YouTube, last 90 days):
 
 ## Ads
 - 2026-12-03: Lexington Night of Worship + Baptisms (Dec 20). Built via API: campaign 120251084245250789, ad set 120251084245880789 (reach, 15 mi Lexington, 18-65+, Dec 8 to 20, $70 lifetime), two ads testing photo 3 vs photo 4 from `Master Media/Social/Lexington Ad`. Ben approved; turned on Dec 3. CTA: Next Steps form, Sign Up button. Note: the Meta app had to be switched to Live before the API could create ads.
+- 2026-12-18 check (Lexington, Dec 8 to 18): $56.16 of $70, reach 8,587 (Facebook 8,165, Instagram 350), freq 1.7, 36 link clicks at $1.56 (link CTR 0.24%, weak), 19 reactions, 1 share, 1 save. Photo 4 took 84% of spend. Reach and clicks skewed 55+ (65+ women most clicks); 18-34 under 15% of reach. 1 Next Steps form submission (Dec 17), not confirmed as from the ad. Next time: target 25-54, use video/Reel creative, and add a UTM or ad-only form question so sign-ups can be traced to the ad.
 
 ## Posts
 - 2026-12-04 12:15 PM: Nov 29 Sunday carousel (3 photos: worship with crowd, lobby laugh, singer with nativity backdrop). "Christmas is starting to show up on Sunday mornings." Facebook post 102035151530396_1213897854499481 (firstnaz.net link). Instagram https://www.instagram.com/p/DgiOCHDoYPZ/ (link in bio).
