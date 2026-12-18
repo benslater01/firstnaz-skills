@@ -1,6 +1,6 @@
 {
   "sunday": "2026-12-20",
-  "status": "proposed",
+  "status": "approved",
   "proposalSentAt": "2026-12-15T19:49:29Z",
   "host": "Jadon Bird",
   "options": [
@@ -85,13 +85,34 @@
     "My top two are A and B: A happens Sunday night and B is the last Sunday before Christmas Eve. C and D both hold fine for Dec 27.",
     "Planning Center's calendar still shows the 11:30 AM Sunday Worship on Dec 20 and Dec 27. You may want those removed so Church Center matches."
   ],
-  "picked": [],
-  "final": [],
+  "picked": [
+    "A",
+    "B"
+  ],
+  "final": [
+    {
+      "title": "Night of Worship in Lexington tonight",
+      "bullets": [
+        "If you've been looking for one evening this week to slow down and worship before Christmas gets busy, tonight is a great chance to do that with your church family.",
+        "The Night of Worship starts at 6:00 PM at FirstNaz Lexington on Clever Lane, with worship, baptisms, and a candlelight service as we celebrate what God is starting there.",
+        "Plan to bring your family up tonight, because it means a lot to the people gathering in Lexington to see this whole church show up for them."
+      ]
+    },
+    {
+      "title": "Christmas Eve: Carols by Candlelight",
+      "bullets": [
+        "Christmas Eve is one of the few nights all year when people who don't usually go to church are actually open to coming, so think about who in your life might say yes this time.",
+        "Our Carols by Candlelight services are this Thursday, December 24, at 4:00 and 6:00 PM in the sanctuary, where we'll sing carols together and celebrate the birth of Jesus by candlelight.",
+        "Grab an invite card from the lobby on your way out today, and hand it to that person sometime before Thursday."
+      ]
+    }
+  ],
   "sentAt": null,
   "sentTo": [],
   "recommended": [
     "A",
     "B"
   ],
-  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B432351AC-793A-45C7-8120-0DA6FF7F48CA%7D&file=2026-12-20%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B432351AC-793A-45C7-8120-0DA6FF7F48CA%7D&file=2026-12-20%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true",
+  "approvedAt": "2026-12-15T19:55:41Z"
 }
