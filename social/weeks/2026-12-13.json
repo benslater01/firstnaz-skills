@@ -76,6 +76,29 @@
         "facebook": "102035151530396_1228123559743577 (2026-12-16 18:30)",
         "instagram": "https://www.instagram.com/p/DhByevqG6ZP/"
       }
+    },
+    {
+      "id": "B",
+      "day": "Fri Dec 18",
+      "platforms": [
+        "facebook",
+        "instagram",
+        "youtube"
+      ],
+      "type": "short",
+      "media": [
+        "Sermon short from Dec 13, Gain the Whole World (cut and scheduled on Ben's Mac)"
+      ],
+      "draftFiles": [],
+      "caption": "",
+      "link": "",
+      "flags": [
+        "Ben cut and scheduled it from the Mac session; details not recorded here. Pull stats Monday."
+      ],
+      "when": "2026-12-18",
+      "published": {
+        "note": "scheduled by Ben"
+      }
     }
   ],
   "status": "approved",
