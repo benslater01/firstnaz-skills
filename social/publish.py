@@ -14,6 +14,7 @@ Run this only after Ben approved the exact post in the Claude session.
   python3 publish.py scheduled          # list Facebook posts waiting in the planner
   python3 publish.py cancel <post id>   # delete a scheduled Facebook post
 
+Add --page lex to post to the Lexington campus accounts (default --page mv is Mount Vernon).
 Every command except `scheduled` needs --yes (without it, it only prints what it would do).
 Photos must be real FirstNaz photos cropped with photos.py. Auth: the proxy adds the
 System User token for graph.facebook.com (META_TOKEN overrides outside the cloud env).
@@ -57,11 +58,29 @@ def call(method, path, token=None, fields=None, files=None):
         sys.exit(f"Meta API error {e.code} on {path}: {msg}")
 
 
-def page():
+MV_PAGE = "102035151530396"  # Mount Vernon FirstNaz (default)
+
+
+def pick_page(pages, want):
+    """want: "mv" (default), "lex", or a Page id. Never guesses: exits unless exactly one Page matches."""
+    want = (want or "mv").lower()
+    if want == "mv":
+        hits = [p for p in pages if p["id"] == MV_PAGE]
+    elif want == "lex":
+        hits = [p for p in pages if "lexington" in p.get("name", "").lower()]
+    else:
+        hits = [p for p in pages if p["id"] == want]
+    if len(hits) != 1:
+        names = ", ".join(f"{p['name']} ({p['id']})" for p in pages) or "none"
+        sys.exit(f"--page {want} matched {len(hits)} Pages. Pages this token can see: {names}")
+    return hits[0]
+
+
+def page(want=None):
     pages = call("GET", "me/accounts", fields={"fields": "id,name,access_token,instagram_business_account{id,username}"}).get("data", [])
     if not pages:
         sys.exit("No Facebook Page visible to this token.")
-    return pages[0]
+    return pick_page(pages, want)
 
 
 def check_photos(paths):
@@ -150,8 +169,10 @@ def main():
     ap.add_argument("--when")
     ap.add_argument("--now", action="store_true")
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--page", default="mv", help='"mv" (Mount Vernon, default), "lex" (Lexington), or a Page id')
     a = ap.parse_args()
-    pg = page()
+    pg = page(a.page)
+    print(f"Page: {pg['name']}" + (f" | Instagram @{pg['instagram_business_account'].get('username')}" if pg.get("instagram_business_account") else ""))
     if a.cmd == "scheduled":
         r = call("GET", f"{pg['id']}/scheduled_posts", pg["access_token"], {"fields": "id,message,scheduled_publish_time"})
         for p in r.get("data", []):

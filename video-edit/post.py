@@ -15,7 +15,8 @@ Run through the `edit` wrapper:
       API enabled in the Google Cloud project and a fresh youtube-login (adds the permission).
 
 The video is PROJECT/out/short-SLUG.mp4. Nothing is sent without --yes (it prints what it
-would do). Only post what Ben approved.
+would do). Only post what Ben approved. Meta commands take --page lex for the Lexington
+campus accounts (default --page mv, Mount Vernon). YouTube is the one FirstNaz channel.
 
 Keys live in the macOS Keychain, never in files or chat:
   firstnaz-meta-token   Meta System User token. Ben adds it with:
@@ -92,14 +93,22 @@ def opt(args, name, default=None):
 
 
 # ---------- Meta ----------
-def meta_page():
+MV_PAGE = "102035151530396"  # Mount Vernon FirstNaz (default)
+
+
+def meta_page(want="mv"):
     tok = kc_get(KC_META) or sys.exit(
         "No Meta token in the Keychain. Run:\n  security add-generic-password -U -s firstnaz-meta-token -a firstnaz -w\nand paste the token when asked.")
     q = urllib.parse.urlencode({"fields": "id,name,access_token,instagram_business_account{id,username}", "access_token": tok})
     _, r = http("GET", f"{GRAPH}/me/accounts?{q}")
-    if not r.get("data"):
-        sys.exit("The Meta token can't see the FirstNaz Page.")
-    return r["data"][0]
+    pages = r.get("data") or sys.exit("The Meta token can't see the FirstNaz Page.")
+    want = (want or "mv").lower()
+    hits = ([p for p in pages if p["id"] == MV_PAGE] if want == "mv" else
+            [p for p in pages if "lexington" in p.get("name", "").lower()] if want == "lex" else
+            [p for p in pages if p["id"] == want])
+    if len(hits) != 1:
+        sys.exit(f"--page {want} matched {len(hits)} Pages. Visible: " + ", ".join(f"{p['name']} ({p['id']})" for p in pages))
+    return hits[0]
 
 
 def rupload(url, token, path):
@@ -347,8 +356,9 @@ def main(args, root):
     if not args or args[0] in ("-h", "--help"):
         sys.exit(__doc__)
     cmd, yes = args[0], "--yes" in args
+    which = opt(args, "--page", "mv")
     if cmd == "check":
-        pg = meta_page()
+        pg = meta_page(which)
         print(f"Meta: Page {pg['name']}, Instagram @{(pg.get('instagram_business_account') or {}).get('username', 'not linked')}")
         yt_check()
     elif cmd == "analytics":
@@ -371,7 +381,8 @@ def main(args, root):
                   f" | Instagram: {'now' if ig else 'skip' + (' (no Instagram scheduling; run --ig-only at the time)' if when and '--fb-only' not in args else '')}\n---\n{cap}\n---")
             if not yes:
                 return print("Dry run. Add --yes to post.")
-            pg = meta_page()
+            pg = meta_page(which)
+            print(f"Posting to Page {pg['name']}")
             if fb:
                 fb_reel(pg, path, cap, when)
             if ig:
