@@ -1,7 +1,7 @@
 """Post an approved Reel from a cloud session (no Keychain): reuses post.py's upload code with
 publish.py's proxy-backed Page lookup. Needs rupload.facebook.com allowed in the environment.
 Instagram posts now only; Facebook can be scheduled. Nothing is sent without --yes.
-usage: reel.py fb|ig mv|lex VIDEO CAPTION_FILE [ISO_WHEN] [--yes]"""
+usage: cloud_reel.py fb|ig mv|lex VIDEO CAPTION_FILE [ISO_WHEN] [--yes]"""
 import sys
 sys.path[:0] = ["/home/user/firstnaz-skills/video-edit", "/home/user/firstnaz-skills/social"]
 import post, publish
