@@ -44,5 +44,9 @@
   "status": "prepped",
   "draftedAt": null,
   "approvedAt": null,
-  "results": {}
+  "results": {
+    "summary": "Week of Dec 14 to 20 (meta.py, 14 days, pulled Dec 21). Facebook: Christmas Experience Reel (Dec 14) 1,498 views, 96 clicks, 2 shares; Sunday carousel (Dec 16) 1,306 views, 197 clicks, 0 shares; Christmas Eve graphic (Dec 17) 1,215 views, 6 shares on only 7 reactions; sermon short (Dec 18) 632 views, 1 share; Kim Waggoner testimony (Dec 20) 1,429 views, 157 clicks, 7 shares, 8 comments. Instagram: Christmas Experience Reel 1,083 reach (best of 2 weeks), testimony Reel 645 reach and 3 saves, sermon short 621, carousel 479, Christmas Eve carousel 346. YouTube: Kim Waggoner testimony 46 views in 1 day; livestream 267.",
+    "best": "Kim Waggoner testimony: most shares (7) and comments (8) on Facebook. A real person's story travels. Christmas Experience Reel had the best Instagram reach (1,083).",
+    "worst": "Dec 18 sermon short: 632 Facebook views and 1 share, well below the Dec 7 short (8 shares). Sunday carousel got 0 Facebook shares despite 197 clicks."
+  }
 }
