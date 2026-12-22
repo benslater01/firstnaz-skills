@@ -1,0 +1,101 @@
+{
+  "sunday": "2026-12-27",
+  "status": "proposed",
+  "proposalSentAt": "2026-12-22T19:54:08Z",
+  "host": null,
+  "options": [
+    {
+      "id": "A",
+      "title": "Next Step U: Baptism (January 10)",
+      "when": "Sunday, January 10, right after the 10:00 service",
+      "source": "Connections calendar, Weekly Guide (Dec 18), your Outlook calendar, today's staff notes",
+      "why": "It's the one sign-up item on the list, and it's two weeks out. It hasn't been announced from the stage yet.",
+      "bullets": [
+        "If you've been following Jesus for a while but have never been baptized, or you've just wondered what baptism really means, there's a class coming up that's a good place to bring your questions.",
+        "It's called Next Step U: Baptism, and it meets Sunday, January 10, right after the 10:00 service.",
+        "You don't have to have your mind made up to come. Just let us know you're interested on the Next Steps form, using the QR code in front of you."
+      ],
+      "flags": [
+        "No room is listed anywhere. Add one if you want it said.",
+        "No source says how people sign up, so I used the Next Steps form like last time.",
+        "Today's staff notes say you'll be talking with Joe about the baptism curriculum, so I kept the description of the class general."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Pray First (January 6)",
+      "when": "Wednesday, January 6, 7:00 to 8:00 PM, sanctuary",
+      "source": "Planning Center calendar, Weekly Guide (Dec 18), today's staff notes, church newsletter (Dec 2 Pray First edition)",
+      "why": "Church-wide prayer night in the first week of the new year, a week and a half out. You also asked for it in the Weekly Guide.",
+      "bullets": [
+        "The new year tends to fill up fast, so before the calendar takes over, it's worth setting aside one evening to slow down and pray.",
+        "Pray First is Wednesday, January 6, from 7:00 to 8:00 PM here in the sanctuary, with worship, a devotional, and time to pray together.",
+        "It's a night your whole family can come to, so put it on the calendar this week while the evening is still open."
+      ],
+      "flags": [
+        "The sanctuary and what happens that night come from the Dec 2 newsletter, which describes every first Wednesday. Nothing newer spells out the January night."
+      ]
+    },
+    {
+      "id": "C",
+      "title": "New series: Holy War (starts next Sunday)",
+      "when": "Sunday, January 3, 8:30 and 10:00 AM",
+      "source": "Today's staff notes, Joe's preaching calendar (Sept 16), Holy War graphics in your OneDrive",
+      "why": "It's the first Sunday of the new year, and this is the only Sunday left to talk about it before it starts.",
+      "bullets": [
+        "A lot of us will walk into the new year still carrying a battle from the old one, and it's hard to fight well when you aren't sure what you're up against.",
+        "Next Sunday we're starting a five-week series called Holy War, and it leads into 21 Days of Prayer, which we'll begin together on January 17.",
+        "If someone you know could use a fresh start this year, ask them to come with you next Sunday at 8:30 or 10:00."
+      ],
+      "flags": [
+        "The January 3 start is from Joe's September preaching calendar. Today's staff notes confirm five weeks and the January 17 prayer start, but don't give the series start date. Worth confirming with Joe.",
+        "The September calendar called it 21 Days of Prayer and Fasting with a devotional guide. Today's notes only say prayer, so I left fasting and the guide out.",
+        "The first bullet is my read of the week 1 title, \"The Real Battle.\" Change it if Joe is headed somewhere else."
+      ]
+    },
+    {
+      "id": "D",
+      "title": "The Merge for 7th to 12th graders (January 3)",
+      "when": "Sunday, January 3, 5:00 to 8:30 PM, Mount Vernon Nazarene University",
+      "source": "Church newsletter (Dec 16)",
+      "why": "It's next Sunday, so this is its last chance from the stage. It's one age group, but youth is a core ministry and this one is county-wide.",
+      "bullets": [
+        "If you have a 7th to 12th grader at home, or a grandkid or neighbor that age, here's a good night to get them to before the new year gets going.",
+        "Next Sunday, January 3, youth groups from all over Knox County are getting together at Mount Vernon Nazarene University for The Merge, a night of worship, food, and fun from 5:00 to 8:30 PM.",
+        "Tell your student about it this week, and encourage them to bring a friend along."
+      ],
+      "flags": [
+        "The newsletter doesn't give a building on campus, a cost, or whether students ride together. Jadon would know."
+      ]
+    }
+  ],
+  "skipped": [
+    "Hymn Sing (this Sunday, 9:40 AM, Fireside Room): one group, and people at the 10:00 would hear about it after it's over.",
+    "11:30 service returns January 17: better on January 3 or 10, closer to the change.",
+    "Volunteer Summit (January): the date needs settling first. See the note below.",
+    "Youth Winter Retreat (Feb 5 to 7, register by January 20) and NCO PreTeen Retreat: one age group. The youth retreat could fit January 3 or 10 if Jadon wants a push.",
+    "Christmas Eve services: they're over by Sunday.",
+    "Father's Table Pantry (Dec 26): before Sunday and recurring.",
+    "Lexington launch team meeting (January 10): for the launch team.",
+    "Contribution envelopes, Update Your Info, Church Center app: logistics.",
+    "Youth and PreTeens Sunday nights, Hot Meal, small groups, Women's Prayer Group, Safety Team: recurring or subgroup.",
+    "Slides: you made a 2027-1 Announcements folder today, but it's still empty.",
+    "I found no announcement requests in your email from the last 2 weeks."
+  ],
+  "notes": [
+    "Nobody is scheduled as Service Host on the December 27 plan. If someone other than you, Joe or Mark is hosting, tell me who. As it stands, Friday's final goes to Joe and Mark.",
+    "My top two are A and B. If you'd rather point people to the new series, C works well in place of either one.",
+    "The December 27 plan in Planning Center Services still has an 11:30 service, along with third service hospitality and Connection Center times. The Planning Center calendar also shows 11:30 every week through January 10. You may want to fix those so volunteers don't show up for it.",
+    "Your Connections calendar has the Volunteer Summit on January 21, but your Outlook calendar has a Leadership Summit on January 26 at 7:00 PM. Are those the same event, and which date is right?",
+    "This week's church newsletter wasn't in your mailbox yet, so I used the December 16 one."
+  ],
+  "picked": [],
+  "final": [],
+  "sentAt": null,
+  "sentTo": [],
+  "recommended": [
+    "A",
+    "B"
+  ],
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B12DF61A3-3659-4264-8E26-E1FD8B659810%7D&file=2026-12-27%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+}
