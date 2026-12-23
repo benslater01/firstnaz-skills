@@ -1,7 +1,7 @@
 {
-  "status": "sent",
-  "proofSentAt": "2026-12-17T18:51:20Z",
-  "sendDate": "2026-12-18",
+  "status": "proofed",
+  "proofSentAt": "2026-12-23T20:51:21Z",
+  "sendDate": "2026-12-25",
   "subject": "FirstNaz Weekly Guide",
   "greeting": "Hi team,",
   "intro": [
@@ -18,18 +18,6 @@
   ],
   "upcoming": [
     {
-      "date": "2026-12-20",
-      "label": "December 20",
-      "title": "Night of Worship at Lexington FirstNaz",
-      "detail": "(6p)"
-    },
-    {
-      "date": "2026-12-24",
-      "label": "December 24",
-      "title": "Christmas Eve Services",
-      "detail": "(4p & 6p)"
-    },
-    {
       "date": "2027-01-06",
       "label": "January 6",
       "title": "Pray First",
@@ -43,30 +31,15 @@
     }
   ],
   "calendarUrl": "https://www.firstnaz.net/events",
-  "seasonal": [
-    {
-      "bold": "Invite your friends and family to our Christmas sermon series and Christmas Eve services!",
-      "text": "Invite cards available in the lobby starting November 29th.",
-      "link": null,
-      "until": "2026-12-24",
-      "images": [
-        {
-          "src": "christmas-eve-2026.jpg",
-          "alt": "Christmas Eve Services, December 24, 4:00 and 6:00 PM",
-          "until": "2026-12-24"
-        }
-      ]
-    }
-  ],
+  "seasonal": [],
   "sermon": {
-    "title": "Gain the Whole World",
-    "videoId": "_8nGcxys4bE",
+    "title": "The Christmas Story",
+    "videoId": "Ored4PnJw2Y",
     "blurb": "Missed Sunday’s message? Catch up anytime and be encouraged by God’s Word. Listen online and stay connected to what God is doing in our church family."
   },
   "footer": [
     "©2026 Mount Vernon FirstNaz",
     "807 Coshocton Avenue, Mt Vernon, OH 43050",
     "Don't want these emails? Just reply and let me know."
-  ],
-  "sentAt": "2026-12-18T18:51:57Z"
+  ]
 }
