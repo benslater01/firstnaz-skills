@@ -1,6 +1,6 @@
 {
   "sunday": "2026-12-27",
-  "status": "proposed",
+  "status": "approved",
   "proposalSentAt": "2026-12-22T19:54:08Z",
   "host": null,
   "options": [
@@ -89,13 +89,34 @@
     "Your Connections calendar has the Volunteer Summit on January 21, but your Outlook calendar has a Leadership Summit on January 26 at 7:00 PM. Are those the same event, and which date is right?",
     "This week's church newsletter wasn't in your mailbox yet, so I used the December 16 one."
   ],
-  "picked": [],
-  "final": [],
+  "picked": [
+    "B",
+    "C"
+  ],
+  "final": [
+    {
+      "title": "Pray First (January 6)",
+      "bullets": [
+        "The new year tends to fill up fast, so before the calendar takes over, it's worth setting aside one evening to slow down and pray.",
+        "Pray First is Wednesday, January 6, from 7:00 to 8:00 PM here in the sanctuary, with worship, a devotional, and time to pray together.",
+        "It's a night your whole family can come to, so put it on the calendar this week while the evening is still open."
+      ]
+    },
+    {
+      "title": "New series: Holy War (starts next Sunday)",
+      "bullets": [
+        "A lot of us will walk into the new year still carrying a battle from the old one, and it's hard to fight well when you aren't sure what you're up against.",
+        "Next Sunday we're starting a five-week series called Holy War, and it leads into 21 Days of Prayer, which we'll begin together on January 17.",
+        "If someone you know could use a fresh start this year, ask them to come with you next Sunday at 8:30 or 10:00."
+      ]
+    }
+  ],
   "sentAt": null,
   "sentTo": [],
   "recommended": [
     "A",
     "B"
   ],
-  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B12DF61A3-3659-4264-8E26-E1FD8B659810%7D&file=2026-12-27%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7B12DF61A3-3659-4264-8E26-E1FD8B659810%7D&file=2026-12-27%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true",
+  "approvedAt": "2026-12-22T20:12:25Z"
 }
