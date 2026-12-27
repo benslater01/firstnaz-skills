@@ -1,58 +1,73 @@
 {
-  "series": "Christmas at the Movies",
-  "weekDate": "Week 4 · December 20",
-  "sermonTitle": "THE Christmas Story",
-  "scripture": "Luke 2:1-40",
+  "series": "Pastor Jadon Bird",
+  "weekDate": "December 27",
+  "sermonTitle": "Sermon Notes",
+  "scripture": "Psalm 16:1-11",
   "buildingBlocksTitle": "",
   "buildingBlocks": [],
   "outline": {
-    "title": "The Best Christmas Pageant Ever",
-    "reference": "Luke 2:1-40",
+    "title": "Sermon Outline",
+    "reference": "Psalm 16:1-11",
     "points": [
       {
-        "label": "The Christmas Story",
+        "label": "",
         "ref": "",
         "subpoints": [
           {
-            "template": "We don’t need to understand {blank}; trust God is {blank}",
+            "template": "Do I have {blank}?",
             "answers": [
-              "the reason",
-              "at work"
-            ],
-            "detail": "⁵ He went there to register with Mary, who was pledged to be married to him and was expecting a child. ⁶ While they were there, the time came for the baby to be born… (Luke 2:5-6)"
+              "joy"
+            ]
           },
           {
-            "template": "Jesus doesn’t wait for {blank} to do his best work",
+            "template": "Joy: a deep sense of {blank} and {blank} that flows from our {blank} in God",
             "answers": [
-              "perfect conditions"
-            ],
-            "detail": "⁷ and she gave birth to her firstborn, a son. She wrapped him in cloths and placed him in a manger, because there was no guest room available for them. (Luke 2:7)"
+              "contentment",
+              "gladness",
+              "trust"
+            ]
           },
           {
-            "template": "God invites {blank} to experience His {blank}",
+            "template": "We often let our {blank} dictate our {blank}.",
             "answers": [
-              "ordinary people",
-              "extraordinary grace"
-            ],
-            "detail": "⁸ And there were shepherds living out in the fields nearby, keeping watch over their flocks at night (Luke 2:8)"
+              "circumstances",
+              "joy"
+            ]
           },
           {
-            "template": "Salvation is found in {blank}",
+            "template": "Life’s {blank} can make our hearts {blank}",
             "answers": [
-              "Jesus"
-            ],
-            "detail": "³⁰ For my eyes have seen your salvation, ³¹ which you have prepared in the sight of all nations: ³² a light for revelation to the Gentiles, and the glory of your people Israel.” (Luke 2:30-32)"
-          }
-        ]
-      },
-      {
-        "label": "Challenge",
-        "ref": "",
-        "subpoints": [
+              "difficulties",
+              "bitter"
+            ]
+          },
           {
-            "template": "Don’t let familiarity with the story {blank}!",
+            "template": "A joy filled {blank} requires {blank} in God",
             "answers": [
-              "dull the wonder"
+              "mindset",
+              "trust"
+            ]
+          },
+          {
+            "template": "No other {blank} can provide {blank} and {blank}",
+            "answers": [
+              "God",
+              "joy",
+              "fulfillment"
+            ]
+          },
+          {
+            "template": "True {blank} comes from the {blank} of God",
+            "answers": [
+              "joy",
+              "presence"
+            ]
+          },
+          {
+            "template": "People of God need to be a clear {blank} of {blank}",
+            "answers": [
+              "example",
+              "Joy"
             ]
           }
         ]
@@ -60,39 +75,5 @@
     ],
     "notesPlaceholder": "Jot down anything from the message you want to remember..."
   },
-  "discussion": [
-    {
-      "title": "Reflection on the Sermon",
-      "questions": [
-        "Think back through the sermon and review your notes. What stood out to you, challenged you, or caused you to think differently?"
-      ]
-    },
-    {
-      "title": "God Invites the Unlikely into His Story",
-      "intro": "Read Luke 2:8–12.",
-      "questions": [
-        "Why do you think God chose shepherds to be the first people to hear the announcement of Jesus' birth?",
-        "What does this tell us about the kind of people God invites into His story?",
-        "The Christmas story reminds us that God often uses the unlikely, overlooked, and ordinary to accomplish extraordinary things. Have you ever felt unqualified, overlooked, or inadequate to be used by God? How does this story challenge that perspective?"
-      ]
-    },
-    {
-      "title": "God Uses the Unqualified",
-      "intro": "Read Luke 2:8–14 and 1 Corinthians 1:26–29.",
-      "questions": [
-        "God announced the birth of the King of Kings not to powerful rulers or influential leaders, but to ordinary shepherds. What does this reveal about God's values compared to the world's values?",
-        "Why do we sometimes assume that God needs us to be more talented, successful, influential, or impressive before He can use us?",
-        "What might it look like to embrace humility and trust God's power rather than relying on your own abilities?"
-      ]
-    },
-    {
-      "title": "Don't Miss the Wonder of What God Is Doing",
-      "intro": "Read Luke 2:15–20. Notice the different responses to the announcement of Jesus' birth. The shepherds went immediately to see Jesus, shared what they had experienced, and returned glorifying and praising God. Mary treasured and pondered these things in her heart.",
-      "questions": [
-        "What stands out to you about the shepherds' response? What can we learn from Mary's response?",
-        "Sometimes following Jesus becomes routine, and we lose the awe and wonder of what God has done for us. What are some things that can cause us to lose that sense of wonder?",
-        "What would it look like to approach your relationship with Jesus with renewed faith, gratitude, and expectation?"
-      ]
-    }
-  ]
+  "discussion": []
 }
