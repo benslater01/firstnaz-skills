@@ -41,5 +41,9 @@
   "status": "prepped",
   "draftedAt": null,
   "approvedAt": null,
-  "results": {}
+  "results": {
+    "summary": "Week of Dec 21 to 27 (meta.py, 14 days, pulled Dec 28). Facebook: Christmas Eve thank-you (Dec 25) 2,354 views, 400 clicks, 69 reactions, 1 share; Dec 20 photo carousel (Dec 26) 1,675 views, 247 clicks, 0 shares; 'Every name on this wall' video (Dec 22) is listed twice, 619 and 334 views, 0 shares; Merry Christmas post (Dec 25) 237 views, 1 share. Instagram: 'Every name on this wall' Reel 893 reach, 7 shares; Merry Christmas post 803 reach, 6 shares; Christmas Eve thank-you 548 reach, 4 shares; Dec 20 carousel 291 reach, 1 share. The Kim Waggoner testimony (Dec 20) grew to 2,059 Facebook views and 9 shares. YouTube: Dec 20 livestream 293 and 216 views (two streams), Dec 27 livestream 160 after 1 day.",
+    "best": "Instagram: 'Every name on this wall' Reel (893 reach, 7 shares). Facebook: Christmas Eve thank-you (2,354 views, 400 clicks).",
+    "worst": "Dec 20 carousel on Instagram (291 reach, 1 share), though it did well on Facebook. Merry Christmas post on Facebook (237 views)."
+  }
 }
