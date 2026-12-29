@@ -1,0 +1,117 @@
+{
+  "sunday": "2027-01-03",
+  "status": "proposed",
+  "proposalSentAt": "2026-12-29T19:53:51Z",
+  "host": "Jadon Bird",
+  "options": [
+    {
+      "id": "A",
+      "title": "Next Step U: Baptism (next Sunday)",
+      "when": "Sunday, January 10, right after the 10:00 service",
+      "source": "Connections calendar, Weekly Guide (Dec 25), staff January to July calendar, Next Steps form",
+      "why": "It's a week away and it's the one people need to sign up for. This is the last Sunday to give them any notice, and it hasn't been announced from the stage yet.",
+      "bullets": [
+        "Maybe you've thought about getting baptized for a while, but you still have questions, or you're just not sure what it would mean for you.",
+        "Next Sunday, January 10, we're having a class called Next Step U: Baptism right after the 10:00 service, and it's a good place to bring those questions, even if you haven't decided anything yet.",
+        "If you'd like to come, scan the QR code in front of you and check Next Step U on the Next Steps form so we know to expect you."
+      ],
+      "flags": [
+        "I still can't find a room listed anywhere. People will need one by next Sunday, so send it to me if you want it said.",
+        "The Dec 22 staff notes say you'll be talking with Joe about the baptism curriculum, so I kept the class description general."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Pray First (this Wednesday)",
+      "when": "Wednesday, January 6, 7:00 to 8:00 PM, sanctuary",
+      "source": "Planning Center calendar, staff January to July calendar, Weekly Guide (Dec 25), church newsletter (Dec 2 Pray First edition)",
+      "why": "It's three days after this Sunday and it's for the whole church. It was announced last week too, so this is the reminder.",
+      "bullets": [
+        "By this time next week most of us will be back to our normal schedules, so before that happens, come spend an hour praying with your church family.",
+        "Pray First is this Wednesday from 7:00 to 8:00 PM here in the sanctuary, and we'll worship together, hear a short devotional, and take time to pray.",
+        "Kids are welcome too, so bring the whole family with you on Wednesday night."
+      ],
+      "flags": [
+        "The sanctuary and what happens that night come from the Dec 2 newsletter. Nothing newer spells out the January night.",
+        "Planning Center also has Adult Small Groups & Classes at 7:00 PM that same Wednesday. If groups aren't meeting that night, it may be worth saying so."
+      ]
+    },
+    {
+      "id": "C",
+      "title": "21 Days of Prayer (starts January 17)",
+      "when": "Begins Sunday, January 17",
+      "source": "Staff notes (Dec 22), staff January to July calendar, Joe's preaching calendar (Sept 16)",
+      "why": "It's for the whole church, it's two weeks out, and it goes with the Holy War series Joe starts this Sunday. January 10 works too if the details aren't ready.",
+      "bullets": [
+        "If you've ever wanted to pray more but found it hard to keep going after the first few days, it helps a lot to do it alongside other people.",
+        "Starting Sunday, January 17, our whole church is taking 21 days to pray together, and it goes right along with the Holy War series we're beginning this morning.",
+        "Between now and then, pick a time of day that you can set aside for prayer, so you're ready to start with us on the 17th."
+      ],
+      "flags": [
+        "I couldn't find how the 21 days will work (a guide, gatherings, or prayer times), so the bullets only give the start date.",
+        "Joe's September calendar calls it 21 Days of Prayer and Fasting with a devotional guide. The December staff notes only say prayer, so I left out fasting and the guide. Worth asking Joe."
+      ]
+    },
+    {
+      "id": "D",
+      "title": "The Merge for 7th to 12th graders (tonight)",
+      "when": "Tonight, Sunday, January 3, 5:00 to 8:30 PM, Mount Vernon Nazarene University",
+      "source": "Church newsletter (Dec 16), staff January to July calendar",
+      "why": "It happens this Sunday, so it's now or never. It's one age group, but youth is a core ministry, and Jadon is your host.",
+      "bullets": [
+        "If you have a 7th to 12th grader at home, there's something good for them to do tonight before the week gets going.",
+        "Youth groups from all over Knox County are getting together at Mount Vernon Nazarene University for The Merge, with worship, food, and a lot of fun from 5:00 to 8:30.",
+        "Talk to your student about it over lunch today, and encourage them to bring a friend along tonight."
+      ],
+      "flags": [
+        "The newsletter doesn't give a building on campus, a cost, or whether students ride together. Jadon would know."
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Wonderfully Made: A Father-Daughter Dance (January 22)",
+      "when": "Friday, January 22, 6:00 to 8:00 PM, gymnasium. Registration closes January 15",
+      "source": "Planning Center Registrations (posted yesterday), staff January to July calendar",
+      "why": "Registration just opened and closes January 15, so only this Sunday and January 10 are left to announce it. It's narrower than the others, but it reaches a lot of families.",
+      "bullets": [
+        "A little girl grows up fast, and an evening with her dad, her grandpa, or another man who loves her is something she'll remember for a long time.",
+        "On Friday, January 22, from 6:00 to 8:00 PM, our Women's Ministries is hosting a Father-Daughter Dance in the gym, with dancing, games, crafts, and a short devotion about how God made each girl on purpose.",
+        "If there's a girl in your life you'd like to bring, register on the Church Center app by January 15."
+      ],
+      "flags": [
+        "The sign-up doesn't give an age range, so I didn't mention one.",
+        "Both registration types are set at $0, so it looks free, but the description doesn't say so. I left cost out.",
+        "The staff calendar calls it the Daddy Daughter Dance. I used the name on the registration page. It isn't on the Planning Center calendar yet."
+      ]
+    }
+  ],
+  "skipped": [
+    "Holy War series: you announced it last week, and Joe starts it this Sunday.",
+    "11:30 service returns January 17: January 10 is the better Sunday, since it's the last one before the change.",
+    "Leadership Summit (January 26): better on January 10 or 17, once we know who's invited.",
+    "Youth Winter Retreat (February 5 to 7, register by January 20) and NCO PreTeen Retreat: one age group. The youth retreat could still go on January 10.",
+    "Lexington launch meeting (January 10) and Young Adult Hangout (January 24): one group.",
+    "Marriage Night (February 12) and Chili Cook-Off (February 14): too early, and childcare for Marriage Night isn't confirmed.",
+    "Hymn Sing (January 31), Father's Table Pantry, Hot Meal, Women's Prayer Group, small groups, Safety Team, Youth and PreTeens Sunday nights: recurring or one group.",
+    "Contribution envelopes, Update Your Info, Church Center app: logistics.",
+    "Slides: your 2027-1 Announcements folder is still empty, so there's no slide yet for any of these.",
+    "I found no announcement requests in your email from the last 2 weeks."
+  ],
+  "notes": [
+    "Jadon Bird is the Service Host for January 3 but hasn't confirmed in Planning Center yet. I have his email saved, so he'll get Friday's final with Joe and Mark.",
+    "My top two are A and B because they come up first. If you'd rather not repeat Pray First, C is the next best for the whole church.",
+    "Friday is New Year's Day. The final still goes out that afternoon once you reply.",
+    "The staff calendar has the Leadership Summit on January 26, 7:00 to 8:30 PM, in the Kids Chapel, and your Outlook has the 26th too. Your Connections calendar still says Volunteer Summit on January 21. Is that the same event, and should I change it to the 26th?",
+    "The 11:30 service needs a fix in two places. The Planning Center calendar still shows it on January 3 and 10, when it's on break. The Weekend Services plans for January 17 and 24 only have the 8:30 and 10:00, even though the newsletter says the 11:30 returns on the 17th.",
+    "The newest church newsletter I could find is from December 16, so anything Sylvia has announced since then isn't here."
+  ],
+  "recommended": [
+    "A",
+    "B"
+  ],
+  "picked": [],
+  "final": [],
+  "sentAt": null,
+  "sentTo": [],
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7BBC2F3562-38D8-4B5A-A83A-889358AAAA91%7D&file=2027-01-03%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+}
