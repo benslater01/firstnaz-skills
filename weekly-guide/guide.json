@@ -1,7 +1,7 @@
 {
-  "status": "sent",
-  "proofSentAt": "2026-12-23T20:51:21Z",
-  "sendDate": "2026-12-25",
+  "status": "proofed",
+  "proofSentAt": "2026-12-30T20:51:00Z",
+  "sendDate": "2027-01-01",
   "subject": "FirstNaz Weekly Guide",
   "greeting": "Hi team,",
   "intro": [
@@ -33,8 +33,8 @@
   "calendarUrl": "https://www.firstnaz.net/events",
   "seasonal": [],
   "sermon": {
-    "title": "The Christmas Story",
-    "videoId": "Ored4PnJw2Y",
+    "title": "Pastor Jadon Bird: Psalm 16:1-11",
+    "videoId": "5smJP7-EbdU",
     "blurb": "Missed Sunday’s message? Catch up anytime and be encouraged by God’s Word. Listen online and stay connected to what God is doing in our church family."
   },
   "footer": [
