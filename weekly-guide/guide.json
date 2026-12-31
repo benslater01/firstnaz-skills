@@ -28,10 +28,33 @@
       "label": "January 10",
       "title": "Next Step U: Baptism",
       "detail": "(after the 10:00 service)"
+    },
+    {
+      "date": "2027-01-22",
+      "label": "January 22",
+      "title": "Wonderfully Made: A Father-Daughter Dance",
+      "detail": "(6p to 8p, register on Church Center by January 15)"
     }
   ],
   "calendarUrl": "https://www.firstnaz.net/events",
-  "seasonal": [],
+  "seasonal": [
+    {
+      "heading": "New Series: Holy War",
+      "paragraphs": [
+        "This Sunday, January 3, we're starting a new sermon series called Holy War.",
+        "As part of the series, our whole church will take 21 days to pray together, starting Sunday, January 17. Between now and then, pick a time of day you can set aside for prayer, and invite someone to join you."
+      ],
+      "link": null,
+      "until": "2027-01-31",
+      "images": [
+        {
+          "src": "holy-war-2027.jpg",
+          "alt": "Holy War sermon series, 21 Days of Prayer",
+          "until": "2027-01-31"
+        }
+      ]
+    }
+  ],
   "sermon": {
     "title": "Pastor Jadon Bird: Psalm 16:1-11",
     "videoId": "5smJP7-EbdU",
