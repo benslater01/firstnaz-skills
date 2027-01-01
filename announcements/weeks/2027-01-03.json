@@ -1,6 +1,6 @@
 {
   "sunday": "2027-01-03",
-  "status": "approved",
+  "status": "sent",
   "proposalSentAt": "2026-12-29T19:53:51Z",
   "host": "Jadon Bird",
   "options": [
@@ -131,8 +131,13 @@
       ]
     }
   ],
-  "sentAt": null,
-  "sentTo": [],
+  "sentAt": "2027-01-01T17:52:25Z",
+  "sentTo": [
+    "Joe Proudfoot",
+    "Mark Owen",
+    "Jadon Bird",
+    "Ben Slater (BCC)"
+  ],
   "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7BBC2F3562-38D8-4B5A-A83A-889358AAAA91%7D&file=2027-01-03%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true",
   "approvedAt": "2026-12-30T18:07:07Z"
 }
