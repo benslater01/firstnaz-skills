@@ -1,79 +1,126 @@
 {
-  "series": "Pastor Jadon Bird",
-  "weekDate": "December 27",
-  "sermonTitle": "Sermon Notes",
-  "scripture": "Psalm 16:1-11",
+  "series": "Holy War",
+  "weekDate": "Week 1 · January 3",
+  "sermonTitle": "Awakening",
+  "scripture": "2 Chronicles 20:1-22, Ephesians 6:12",
   "buildingBlocksTitle": "",
   "buildingBlocks": [],
   "outline": {
-    "title": "Sermon Outline",
-    "reference": "Psalm 16:1-11",
+    "title": "21 Days of Prayer",
+    "reference": "2 Chronicles 20:1-22, Ephesians 6:12",
     "points": [
       {
-        "label": "",
+        "label": "The Holy Spirit",
         "ref": "",
         "subpoints": [
           {
-            "template": "Do I have {blank}?",
+            "template": "The Holy Spirit is God’s presence with us, working in us, transforming us into the likeness of Jesus, empowering us for holy living, and sending us into the world to participate in God’s mission."
+          }
+        ]
+      },
+      {
+        "label": "5 Areas of Prayer and Focus",
+        "ref": "",
+        "subpoints": [
+          {
+            "template": "{blank}",
             "answers": [
-              "joy"
+              "Awakening"
             ]
           },
           {
-            "template": "Joy: a deep sense of {blank} and {blank} that flows from our {blank} in God",
+            "template": "{blank}",
             "answers": [
-              "contentment",
-              "gladness",
-              "trust"
+              "Confronting"
             ]
           },
           {
-            "template": "We often let our {blank} dictate our {blank}.",
+            "template": "{blank}",
             "answers": [
-              "circumstances",
-              "joy"
+              "Surrendering"
             ]
           },
           {
-            "template": "Life’s {blank} can make our hearts {blank}",
+            "template": "{blank}",
             "answers": [
-              "difficulties",
-              "bitter"
+              "Empowering"
             ]
           },
           {
-            "template": "A joy filled {blank} requires {blank} in God",
+            "template": "{blank}",
             "answers": [
-              "mindset",
-              "trust"
+              "Advancing"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "label": "Ephesians 6:12",
+        "ref": "",
+        "subpoints": [
           {
-            "template": "No other {blank} can provide {blank} and {blank}",
-            "answers": [
-              "God",
-              "joy",
-              "fulfillment"
-            ]
-          },
+            "template": "¹² For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places."
+          }
+        ]
+      },
+      {
+        "label": "Awakening",
+        "ref": "",
+        "subpoints": [
           {
-            "template": "True {blank} comes from the {blank} of God",
+            "template": "Our breakthrough begins when we turn our attention from the size of our battle to {blank}.",
             "answers": [
-              "joy",
-              "presence"
-            ]
-          },
-          {
-            "template": "People of God need to be a clear {blank} of {blank}",
-            "answers": [
-              "example",
-              "Joy"
-            ]
+              "the greatness of our God"
+            ],
+            "detail": "2 Chronicles 20:1-22"
           }
         ]
       }
     ],
     "notesPlaceholder": "Jot down anything from the message you want to remember..."
   },
-  "discussion": []
+  "discussion": [
+    {
+      "title": "Reflection on the Sermon",
+      "questions": [
+        "Think back through the sermon and review your notes. What stood out to you, challenged you, or caused you to think differently?"
+      ]
+    },
+    {
+      "title": "Recognizing the Battle",
+      "intro": "Read Ephesians 6:10–12. Scripture reminds us that our struggle is not ultimately against flesh and blood, but against spiritual forces.",
+      "questions": [
+        "Why is it important to recognize that many of the battles we face have a spiritual dimension?",
+        "How do we sometimes find ourselves focusing more on the people, problems, and circumstances around us than on the spiritual battle taking place?",
+        "What changes when we begin to approach our struggles through prayer rather than simply trying to fix things ourselves?"
+      ]
+    },
+    {
+      "title": "Shifting Our Focus to the Greatness of God",
+      "intro": "Read 2 Chronicles 20:1–12. Jehoshaphat and the people of Judah were facing an overwhelming enemy. Rather than allowing fear to dictate their response, they turned their attention to God and declared their dependence on Him.",
+      "questions": [
+        "When you face something overwhelming, where does your attention naturally go first: the size of the problem or the greatness of God?",
+        "Why is it so easy to become consumed by our circumstances?",
+        "What would it look like to intentionally shift your focus toward God's power, faithfulness, and promises?"
+      ]
+    },
+    {
+      "title": "Worshiping Before the Breakthrough",
+      "intro": "Read 2 Chronicles 20:18–22. Before the battle was won, the people bowed in worship and praised God. Their worship was not dependent on the outcome; it was rooted in their confidence in who God was.",
+      "questions": [
+        "Why is it sometimes difficult to worship God when we are still in the middle of a battle?",
+        "What does it mean to praise God before you see the answer to your prayer?",
+        "How can worship help shift our hearts from fear and anxiety toward faith and trust?"
+      ]
+    },
+    {
+      "title": "Responding to God's Invitation to Awakening",
+      "intro": "Read 2 Chronicles 20:15 and Romans 8:11. God reminded His people that the battle belonged to Him. Spiritual awakening begins when we recognize our need for God and invite the Holy Spirit to work in us.",
+      "questions": [
+        "What areas of your spiritual life have become distracted, complacent, or spiritually dry?",
+        "Where do you need the Holy Spirit to awaken a fresh passion for Jesus, a deeper hunger for God's Word, or a greater commitment to prayer?",
+        "What is one intentional step you can take during these 21 Days of Prayer to turn your attention toward the greatness of God?"
+      ]
+    }
+  ]
 }
