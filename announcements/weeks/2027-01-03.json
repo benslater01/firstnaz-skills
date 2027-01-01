@@ -1,6 +1,6 @@
 {
   "sunday": "2027-01-03",
-  "status": "proposed",
+  "status": "approved",
   "proposalSentAt": "2026-12-29T19:53:51Z",
   "host": "Jadon Bird",
   "options": [
@@ -109,9 +109,30 @@
     "A",
     "B"
   ],
-  "picked": [],
-  "final": [],
+  "picked": [
+    "A",
+    "B"
+  ],
+  "final": [
+    {
+      "title": "Next Step U: Baptism (next Sunday)",
+      "bullets": [
+        "Maybe you've thought about getting baptized for a while, but you still have questions, or you're just not sure what it would mean for you.",
+        "Next Sunday, January 10, we're having a class called Next Step U: Baptism right after the 10:00 service, and it's a good place to bring those questions, even if you haven't decided anything yet.",
+        "If you'd like to come, scan the QR code in front of you and check Next Step U on the Next Steps form so we know to expect you."
+      ]
+    },
+    {
+      "title": "Pray First (this Wednesday)",
+      "bullets": [
+        "By this time next week most of us will be back to our normal schedules, so before that happens, come spend an hour praying with your church family.",
+        "Pray First is this Wednesday from 7:00 to 8:00 PM here in the sanctuary, and we'll worship together, hear a short devotional, and take time to pray.",
+        "Kids are welcome too, so bring the whole family with you on Wednesday night."
+      ]
+    }
+  ],
   "sentAt": null,
   "sentTo": [],
-  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7BBC2F3562-38D8-4B5A-A83A-889358AAAA91%7D&file=2027-01-03%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true"
+  "draftUrl": "https://firstnaz2-my.sharepoint.com/personal/bslater_firstnaz_net/_layouts/15/Doc.aspx?sourcedoc=%7BBC2F3562-38D8-4B5A-A83A-889358AAAA91%7D&file=2027-01-03%20Sunday%20Announcements%20DRAFT.docx&action=default&mobileredirect=true",
+  "approvedAt": "2026-12-30T18:07:07Z"
 }
